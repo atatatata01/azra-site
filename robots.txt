@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://atatatata01.github.io/azra-site/sitemap.xml
