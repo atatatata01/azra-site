@@ -2,15 +2,17 @@
 (function(){
   /* Buttons driven by site.config.js. Empty URL = safe default already in the HTML (no link to a store or file that does not exist). */
   var C=window.AZRA_SITE||{};
+  var FR=(document.documentElement.lang||'').toLowerCase().indexOf('fr')===0;
+  function T(en,fr){return FR?fr:en}
   function ok(u){if(typeof u!=='string'||!/^https:\/\/[^\s"'<>]+$/.test(u))return false;try{var x=new URL(u);return x.protocol==='https:'&&!x.username&&!x.password}catch(e){return false}}
   function ext(a,u){a.setAttribute('href',u);a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer');a.removeAttribute('aria-disabled');a.classList.remove('is-off')}
   Array.prototype.forEach.call(document.querySelectorAll('[data-buy]'),function(a){
-    if(ok(C.STORE_URL)){ext(a,C.STORE_URL);a.textContent='Buy Early Access'}
-    else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.classList.add('is-off');a.textContent='Opening soon'}
+    if(ok(C.STORE_URL)){ext(a,C.STORE_URL);a.textContent=T('Buy Early Access','Acheter l\u2019acc\u00e8s anticip\u00e9')}
+    else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.classList.add('is-off');a.textContent=T('Opening soon','Bient\u00f4t disponible')}
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-download]'),function(a){
-    if(ok(C.DOWNLOAD_URL)){ext(a,C.DOWNLOAD_URL);a.textContent='Download free'}
-    else if(ok(C.DISCORD_URL)){ext(a,C.DISCORD_URL);a.textContent='Join the Discord for the free beta key'}
+    if(ok(C.DOWNLOAD_URL)){ext(a,C.DOWNLOAD_URL);a.textContent=T('Download free','T\u00e9l\u00e9charger gratuitement')}
+    else if(ok(C.DISCORD_URL)){ext(a,C.DISCORD_URL);a.textContent=T('Join the Discord for the free beta key','Rejoindre le Discord pour la cl\u00e9 b\u00eata gratuite')}
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-discord]'),function(a){if(ok(C.DISCORD_URL))ext(a,C.DISCORD_URL)});
   if(typeof C.VERSION==='string')Array.prototype.forEach.call(document.querySelectorAll('[data-version]'),function(e){e.textContent=C.VERSION});

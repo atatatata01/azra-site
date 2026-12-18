@@ -56,3 +56,4 @@ img,video{max-width:100%;height:auto}
 .foot nav{display:flex;gap:16px;flex-wrap:wrap}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 .foot .tm{flex-basis:100%;order:3;font-size:.8rem}
+.backsite{margin:0 0 12px;font-size:.9rem}

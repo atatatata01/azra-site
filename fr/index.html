@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>AZRA - Modélisation 3D SDF en direct (bêta fermée)</title>
+<meta name="description" content="AZRA est un outil de modélisation 3D SDF et polygonale en direct pour Windows : sculptez des formes à surfaces dures avec des biseaux, des chanfreins et des booléens en temps réel. Bêta fermée, essai gratuit.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://azrasoftware.com/fr/">
+<link rel="alternate" hreflang="fr" href="https://azrasoftware.com/fr/">
+<link rel="alternate" hreflang="en" href="https://azrasoftware.com/">
+<link rel="alternate" hreflang="x-default" href="https://azrasoftware.com/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:title" content="AZRA - Modélisation 3D SDF en direct">
+<meta property="og:description" content="Modélisation 3D SDF et polygonale en direct pour Windows. Bêta fermée, essai gratuit.">
+<meta property="og:image" content="https://azrasoftware.com/ui_frame.jpg">
+<meta property="og:url" content="https://azrasoftware.com/fr/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AZRA - Modélisation 3D SDF en direct">
+<meta name="twitter:description" content="Modélisation 3D SDF et polygonale en direct pour Windows. Bêta fermée, essai gratuit.">
+<meta name="twitter:image" content="https://azrasoftware.com/ui_frame.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AZRA","inLanguage":"fr-CA","applicationCategory":"MultimediaApplication","operatingSystem":"Windows","description":"AZRA est un outil de modélisation 3D SDF et polygonale en direct. Actuellement en bêta fermée.","url":"https://azrasoftware.com/fr/","image":"https://azrasoftware.com/ui_frame.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="stylesheet" href="/site.css">
+<script src="/site.config.js" defer></script>
+<script src="/site.js" defer></script>
+</head>
+<body>
+<canvas id="bgField" aria-hidden="true"></canvas>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="bar">
+    <a class="brand" href="#top"><i></i>AZRA</a>
+    <nav><a href="#work">Réalisations</a><a href="#ui">Interface</a><a href="#features">À venir</a><a href="#get">Télécharger</a><a href="/docs/">Docs</a><a href="#join">Rejoindre</a><a href="https://discord.gg/rJ2FwJU65u" target="_blank" rel="noopener noreferrer">Discord</a><a href="/" hreflang="en" lang="en">English</a></nav>
+    <span class="sp"></span>
+  </header>
+
+  <main id="top" data-hero="d">
+
+    <div class="hv-w" data-v="d"><section class="hv hv-d" aria-label="AZRA">
+      <div class="hv-vslot" data-src="/live_res.webm" data-id="dVid" data-loop="0"></div>
+      <div class="hv-shade"></div><div class="hv-grain"></div>
+      <span class="m big tl">2026</span>
+      <span class="m tc">Modélisation SDF en direct.<br>Des booléens toujours en direct.</span>
+      <span class="m tr">Phase 01<br>Accès anticipé</span>
+      <div class="hv-d-row">
+        <div class="hv-d-line"><div class="hv-d-box"><h1>AZRA</h1></div></div>
+        <div class="cta"><a class="pill" href="#get">Essayer gratuitement <span aria-hidden="true">&rarr;</span></a><a class="ghost" href="#work">Voir en action</a></div>
+      </div>
+      <div class="hv-d-bar" aria-hidden="true"><span>EN DIRECT</span><span>SANS TOPOLOGIE</span><span>UN SEUL FICHIER</span></div>
+      <span class="m bl">Aucune topologie à réparer.</span>
+      <span class="m br">Lancement le 10 janvier 2027</span>
+    </section></div>
+
+
+
+    <div class="mosaic" id="mosaic">
+      <div class="p p-media"><div class="uiw"><div class="uin"><img class="uiimg" src="/ui_frame.jpg" alt="L&rsquo;interface d&rsquo;AZRA autour de la fenêtre de visualisation en direct" width="2000" height="1070"><div class="vp"><video id="hv" src="/live_res.webm" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></div></div></div><span class="chip c-media">VISUALISATION EN DIRECT</span></div>
+      <div class="p p-wide"><video src="/orbit.webm" autoplay muted loop playsinline preload="metadata" aria-label="Une pièce mécanique texturée sculptée dans AZRA"></video><span class="chip c-wide">TEXTURÉ &middot; PBR</span></div>
+      <div class="p p-title"><video class="blur" src="/live_res.webm" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><div class="hud" aria-hidden="true"><span class="h1">AZRA &mdash; PHASE 01</span><span class="h2">&copy;2026</span><span class="h3">CHAMP EN DIRECT &middot; V0.1</span></div><div class="in">
+        <p class="h1x">AZRA</p>
+        <p class="lede">Modélisation SDF en direct.</p>
+          <p class="sub2">Des booléens toujours en direct. Aucune topologie à réparer.</p>
+        <div class="cta">
+          <a class="pill" href="#get">Essayer gratuitement <span aria-hidden="true">&rarr;</span></a>
+          <a class="ghost" href="#work">Voir en action</a>
+        </div>
+      </div></div>
+      <div class="p p-prod"><div class="in">
+        <div class="ver">ACCÈS ANTICIPÉ &middot; BÊTA V0.5</div>
+        <div class="price">69&nbsp;$&nbsp;US <small>une fois, taxes en sus</small></div>
+        <p>Mises à jour pendant l&rsquo;Accès anticipé. Places limitées.</p>
+        <a class="more" href="#get">Voir les forfaits <span aria-hidden="true">&rarr;</span></a>
+      </div></div>
+      <div class="pie" id="pie" aria-label="Essayez le menu circulaire de sélection d&rsquo;AZRA">
+        <div class="pie-spokes" aria-hidden="true"><i class="is1"></i><i class="is2"></i><i class="is3"></i><i class="is4"></i><i class="is5"></i><i class="is6"></i><i class="is7"></i><i class="is8"></i></div>
+        <div class="pie-sub" id="pieSub" role="menu"></div>
+        <div class="pie-items" role="menu">
+          <button class="is9 pie-item" data-k="1" role="menuitem"><u></u><b>OBJET</b><i>1</i></button>
+          <button class="is10 pie-item" data-k="2" role="menuitem"><u></u><b>SOMMET</b><i>2</i></button>
+          <button class="is11 pie-item" data-k="3" role="menuitem"><u></u><b>ARÊTE</b><i>3</i></button>
+          <button class="is12 pie-item" data-k="4" role="menuitem"><u></u><b>FACE</b><i>4</i></button>
+          <span class="is13 pie-tile" aria-hidden="true"><u></u></span>
+          <span class="is14 pie-tile" aria-hidden="true"><u></u></span>
+          <span class="is15 pie-tile" aria-hidden="true"><u></u></span>
+        </div>
+        <i class="pie-dot" id="pieDot" aria-hidden="true"></i>
+        <button class="pie-hub" id="pieHub" aria-expanded="false" aria-label="Ouvrir le menu circulaire de sélection"><span>POLY</span></button>
+        <div class="pie-hint" id="pieHint">ESSAYEZ LE MENU CIRCULAIRE</div>
+      </div>
+      <svg class="seams" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
+        <polyline points="500,0 500,255 415,350 0,350"/>
+        <polyline points="415,350 520,415 800,415 870,460 1200,460"/>
+        <polyline points="870,460 800,700"/>
+      </svg>
+    </div>
+
+    <section id="work">
+      <h2>De vrais outils, enregistrés dans AZRA</h2>
+      <p class="sub">Captés en direct dans la fenêtre de visualisation.</p>
+      <div class="work-grid">
+        <div class="mosaic wm" id="wmosaic">
+          <div class="p p-a"><video src="/consume_bevel.webm" autoplay muted loop playsinline preload="auto" aria-label="Un biseau absorbe la géométrie voisine à mesure qu&rsquo;il s&rsquo;élargit" class="is16"></video><span class="chip">BISEAU &middot; ABSORBE LA GÉOMÉTRIE</span></div>
+          <div class="p p-b"><video src="/intrude.webm" autoplay muted loop playsinline preload="metadata" aria-label="Un inset le long d&rsquo;une arête, puis la région est enfoncée vers l&rsquo;intérieur" class="is17"></video><span class="chip">INSET + INTRUSION</span></div>
+          <div class="p p-c"><video id="cvid" src="/live_res.webm" autoplay muted playsinline preload="auto" aria-label="La résolution SDF s&rsquo;affine en direct de 256 à 1024" class="is18"></video><div class="rd" aria-hidden="true"><span>17 PRIMITIVES &middot; 4 SOUS-CORPS</span><span>1 FICHIER &middot; 0 CUIT</span></div><span class="chip" id="cchip">SDF &middot; RÉSOLUTION EN DIRECT 256 &rarr; 1024</span></div>
+          <div class="p p-d"><video src="/chamfer.webm" autoplay muted loop playsinline preload="metadata" aria-label="Une arête SDF passe d&rsquo;un raccord doux à un chanfrein plat" class="is17"></video><span class="chip">SDF &middot; RACCORD / CHANFREIN</span></div>
+          <div class="p p-e"><video src="/orbit.webm" autoplay muted loop playsinline preload="metadata" aria-label="Une pièce à surfaces dures qui tourne dans la fenêtre de visualisation" class="is19"></video><span class="chip">SDF &middot; PIÈCE À SURFACES DURES</span></div>
+          <div class="p p-f"><video class="blur" src="/detail.webm" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="is20 hudl" aria-hidden="true">03 &mdash; OUTILS</span><div class="in"><span>Des outils</span><span>que vous aimerez.</span><span class="g">Et plus.</span></div></div>
+          <div class="p p-t"><video class="blur" src="/bevel.webm" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="is21 hudl" aria-hidden="true">02 &mdash; FORME</span><div class="in"><span>Couper.</span><span>Biseauter.</span><span class="g">Miroir.</span></div></div>
+          <svg class="seams" viewBox="0 0 1200 860" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="700,0 700,160 630,430 277,430 300,400 270,360 190,360 150,320 0,320"/>
+            <polyline points="277,430 240,480 200,560 0,560"/>
+            <polyline points="985,0 925,300"/>
+            <polyline points="676.7,250 800,250 860,300 1200,300"/>
+            <polyline points="630,430 840,430 900,500 1200,500"/>
+            <polyline points="900,500 860,860"/>
+          </svg>
+        </div>
+      <aside class="side-w" aria-label="Pourquoi AZRA">
+        <div class="side">
+          <video class="blur" src="/orbit.webm" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+          <div class="side-in">
+            <span class="side-tag">04 &mdash; POURQUOI AZRA</span>
+            <h3>Conçu pour<br>les surfaces<br>dures.</h3>
+            <ul>
+              <li><b>Booléens SDF</b><span>L&rsquo;union, la soustraction et l&rsquo;intersection restent en direct et modifiables.</span></li>
+              <li><b>Outils polygonaux</b><span>Biseau, inset, intrusion et couteau sur le même modèle.</span></li>
+              <li><b>MCP</b><span>Lisez et pilotez chaque outil depuis un script ou une IA.</span></li>
+              <li><b>Traceur de chemins</b><span>Un aperçu en temps réel qui s&rsquo;affine pendant que vous travaillez.</span></li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+      </div>
+    </section>
+
+    <section id="ui">
+      <h2>Une interface épurée.</h2>
+      <p class="sub">Des panneaux ancrés, un outil à la fois, tout là où on l&rsquo;attend.</p>
+      <div class="uishot-w"><figure class="uishot"><img loading="lazy" src="/ui_frame.jpg" alt="L&rsquo;interface d&rsquo;AZRA : les formes SDF à gauche, la fenêtre de visualisation, l&rsquo;Explorateur de scène et les Propriétés à droite, la Bibliothèque en bas." width="2000" height="1070"></figure></div>
+    </section>
+
+    <section id="features">
+      <h2>Ce qui s&rsquo;en vient</h2>
+      <p class="sub">Les prochaines choses que nous intégrons à AZRA.</p>
+      <div class="feats">
+        <div class="feat"><div class="k"><span>MCP</span><em>01</em></div><h3>Laissez une IA piloter AZRA</h3><p>Chaque outil est lisible et scriptable : un modèle peut donc modéliser avec vous.</p></div>
+        <div class="feat"><div class="k"><span>Dispersion</span><em>02</em></div><h3>Peuplez un monde</h3><p>Roches, accessoires et végétation placés par règles, toujours modifiables.</p></div>
+        <div class="feat"><div class="k"><span>Cuisson</span><em>03</em></div><h3>Cuisez vers des cartes</h3><p>Courbure, occlusion ambiante et masques du champ en direct vers des textures.</p></div>
+        <div class="feat"><div class="k"><span>Peinture</span><em>04</em></div><h3>Peignez sur le modèle</h3><p>Vos propres pinceaux et jeux de peinture, directement sur la surface.</p></div>
+        <div class="feat"><div class="k"><span>Animation</span><em>05</em></div><h3>Armature, pose, lecture</h3><p>Posez un personnage, puis jouez la scène dans la fenêtre de visualisation.</p></div>
+        <div class="feat"><div class="k"><span>Scènes</span><em>06</em></div><h3>Plusieurs scènes, un seul projet</h3><p>Passez d&rsquo;un niveau ou d&rsquo;une variante à l&rsquo;autre sans quitter le fichier.</p></div>
+        <div class="feat"><div class="k"><span>Rendu</span><em>07</em></div><h3>Aperçu par traçage de chemins</h3><p>Lumière douce et vrais reflets, débruités pendant que vous orbitez.</p></div>
+        <div class="feat"><div class="k"><span>Détail</span><em>08</em></div><h3>Déplacement triplanaire</h3><p>Transformez une surface en roche, en usure ou en tissu, sans UV.</p></div>
+      </div>
+    </section>
+
+    <section id="get">
+      <h2>Obtenir AZRA</h2>
+      <p class="sub">Version <span data-version>0.5 beta</span>. Le lancement est prévu le 10 janvier 2027. Choisissez un forfait dès maintenant, changez-le plus tard.</p>
+      <div class="get">
+        <div class="plan">
+          <h3>Gratuit</h3>
+          <div class="price">0&nbsp;$ <small>non commercial</small></div>
+          <ul><li>Tous les outils de modélisation SDF</li><li>Exportation limitée</li><li>Soutien communautaire sur Discord</li></ul>
+          <a class="pill" data-download href="https://discord.gg/rJ2FwJU65u" target="_blank" rel="noopener noreferrer">Rejoignez le Discord pour la clé de la bêta gratuite</a>
+        </div>
+        <div class="plan main">
+          <h3>Accès anticipé</h3>
+          <div class="price">69&nbsp;$&nbsp;US <small>une fois, taxes en sus</small></div>
+          <ul><li>Mises à jour pendant l&rsquo;Accès anticipé</li><li>Exportation complète pour le travail commercial</li><li>Places limitées, le prix augmentera ensuite</li></ul>
+          <a class="pill is-off" data-buy aria-disabled="true">Ouverture bientôt</a>
+        </div>
+      </div>
+      <p class="sub small"><a href="#requirements">Configuration requise</a> &middot; <a href="/fr/refunds.html">Politique de remboursement</a> &middot; <a href="/fr/license.html">Licence</a></p>
+    </section>
+
+    <section id="compare">
+      <h2>Gratuit ou Accès anticipé</h2>
+      <p class="sub">Ce que chaque forfait comprend aujourd&rsquo;hui. Tout ce qui n&rsquo;est pas encore réglé est indiqué comme tel.</p>
+      <div class="cmp-w">
+        <table class="cmp">
+          <caption class="sr">Comparaison du forfait Gratuit et du forfait Accès anticipé</caption>
+          <thead><tr><th scope="col">&nbsp;</th><th scope="col">Gratuit</th><th scope="col">Accès anticipé</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Prix</th><td>0&nbsp;$</td><td>69&nbsp;$&nbsp;US, une fois, taxes en sus</td></tr>
+            <tr><th scope="row">Accès</th><td>Bêta fermée gratuite</td><td>Licence payante, ouverture bientôt</td></tr>
+            <tr><th scope="row">Usage</th><td>Non commercial</td><td>Travail commercial</td></tr>
+            <tr><th scope="row">Outils de modélisation SDF</th><td>Complets</td><td>Complets</td></tr>
+            <tr><th scope="row">Exportation</th><td>Limitée</td><td>Complète</td></tr>
+            <tr><th scope="row">Mises à jour</th><td>Versions bêta</td><td>Mises à jour pendant l&rsquo;Accès anticipé</td></tr>
+            <tr><th scope="row">Soutien</th><td>Communauté sur Discord</td><td>Détails au lancement</td></tr>
+            <tr><th scope="row">Limites exactes du forfait Gratuit</th><td>Détails au lancement</td><td>&mdash;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="requirements">
+      <h2>Configuration requise</h2>
+      <p class="sub">AZRA est une application de bureau pour Windows.</p>
+      <ul class="req">
+        <li><b>Système</b><span>Windows 10 ou Windows 11, 64 bits</span></li>
+        <li><b>Graphiques</b><span>Un GPU compatible Vulkan avec des pilotes à jour</span></li>
+        <li><b>NVIDIA DLSS</b><span>Facultatif, sur les cartes NVIDIA RTX compatibles. Non requis.</span></li>
+        <li><b>Autres systèmes</b><span>macOS et Linux ne sont pas pris en charge dans cette bêta.</span></li>
+      </ul>
+    </section>
+    <section id="join">
+      <div class="join">
+        <div class="join-copy">
+          <h2>Soyez parmi les premiers.</h2>
+          <p>L&rsquo;Accès anticipé ouvre le 10 janvier 2027, avec des places limitées. Joignez-vous au Discord pour être en tête de file.</p>
+        </div>
+        <div class="join-form"><a class="pill" href="https://discord.gg/rJ2FwJU65u" target="_blank" rel="noopener noreferrer">Rejoindre le Discord <span aria-hidden="true">&rarr;</span></a><p class="join-note">Les invitations à l&rsquo;Accès anticipé y sont envoyées en premier.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="brand"><i></i>AZRA</span>
+    <span class="sp"></span>
+    <a href="#requirements">Configuration requise</a>
+    <a href="/fr/terms.html">Conditions</a>
+    <a href="/fr/privacy.html">Confidentialité</a>
+    <a href="/fr/refunds.html">Remboursement</a>
+    <a href="/fr/license.html">Licence</a>
+    <a href="https://discord.gg/rJ2FwJU65u" target="_blank" rel="noopener noreferrer">Discord</a>
+    <a href="https://discord.gg/rJ2FwJU65u" target="_blank" rel="noopener noreferrer">Signaler un bogue</a>
+    <a href="/" hreflang="en" lang="en">English</a>
+    <span class="copy">&copy; 2026 AZRA</span>
+  </footer>
+
+</div>
+</body>
+</html>
