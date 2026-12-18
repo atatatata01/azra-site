@@ -2,7 +2,7 @@
 (function(){
   /* Buttons driven by site.config.js. Empty URL = safe default already in the HTML (no link to a store or file that does not exist). */
   var C=window.AZRA_SITE||{};
-  function ok(u){return typeof u==='string'&&/^https:\/\/[^\s"'<>]+$/.test(u)}
+  function ok(u){if(typeof u!=='string'||!/^https:\/\/[^\s"'<>]+$/.test(u))return false;try{var x=new URL(u);return x.protocol==='https:'&&!x.username&&!x.password}catch(e){return false}}
   function ext(a,u){a.setAttribute('href',u);a.setAttribute('target','_blank');a.setAttribute('rel','noopener noreferrer');a.removeAttribute('aria-disabled');a.classList.remove('is-off')}
   Array.prototype.forEach.call(document.querySelectorAll('[data-buy]'),function(a){
     if(ok(C.STORE_URL)){ext(a,C.STORE_URL);a.textContent='Buy Early Access'}
