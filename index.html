@@ -1,470 +1,40 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/* public: hide mockup switcher */
-.hv-switch{display:none!important}
-</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>AZRA - Live SDF 3D modeling (closed beta)</title>
 <meta name="description" content="AZRA is a live SDF and polygon 3D modeling tool for Windows: sculpt hard-surface forms with bevels, chamfers and booleans in real time. Closed beta, free to try.">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://atatatata01.github.io/azra-site/">
+<link rel="canonical" href="https://azrasoftware.com/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AZRA - Live SDF 3D modeling">
 <meta property="og:description" content="Live SDF and polygon 3D modeling for Windows. Closed beta, free to try.">
-<meta property="og:image" content="https://atatatata01.github.io/azra-site/ui_frame.jpg">
-<meta property="og:url" content="https://atatatata01.github.io/azra-site/">
+<meta property="og:image" content="https://azrasoftware.com/ui_frame.jpg">
+<meta property="og:url" content="https://azrasoftware.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AZRA - Live SDF 3D modeling">
 <meta name="twitter:description" content="Live SDF and polygon 3D modeling for Windows. Closed beta, free to try.">
-<meta name="twitter:image" content="https://atatatata01.github.io/azra-site/ui_frame.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AZRA","applicationCategory":"MultimediaApplication","operatingSystem":"Windows","description":"AZRA is a live SDF and polygon 3D modeling tool. Currently in closed beta.","url":"https://atatatata01.github.io/azra-site/","image":"https://atatatata01.github.io/azra-site/ui_frame.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style>
-/* Layout: full-bleed looping hero clip, then a quiet grid of real captures. Black ground, one green accent, a gradient pill as the single call to action. */
-:root{
-  --bg:#050505;
-  --surface:#0d0d0d;
-  --line:#1f1f1f;
-  --fg:#f2f2f2;
-  --muted:#8c8c8c;
-  --accent:#5ee05a;
-  --accent-2:#2fd3a6;
-  --accent-ink:#04211a;
-  --violet:#7b61ff;
-  --fs:clamp(16px,calc(100vw/120),30px);
-  --violet-2:#a191ff;
-  --display:'Manrope',system-ui,sans-serif;
-  --mono:'IBM Plex Mono',ui-monospace,monospace;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:radial-gradient(900px 620px at 10% 6%,rgba(94,224,90,.075),transparent 62%),radial-gradient(820px 720px at 94% 42%,rgba(124,92,255,.08),transparent 62%),radial-gradient(900px 700px at 18% 96%,rgba(47,211,166,.055),transparent 62%),var(--bg);background-attachment:fixed;color:var(--fg);font-family:var(--display);font-size:var(--fs);line-height:1.6;margin:0;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:min(calc(100vw - 64px),max(1180px,62vw));margin:0 auto}
-.bar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:20;display:flex;align-items:center;gap:28px;width:min(calc(100vw - 48px),max(1680px,88vw));margin:8px 0 12px 50%;transform:translateX(-50%);padding:12px 26px;background:linear-gradient(180deg,#1b1b1b,#111);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
-.bar::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 40%);clip-path:inherit}
-.brand{font-weight:700;letter-spacing:.14em;font-size:calc(var(--fs)*0.9375)}
-.brand i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:10px;vertical-align:1px}
-.bar nav{display:flex;gap:26px;font-size:calc(var(--fs)*0.875);color:var(--muted);margin-left:8px}
-.bar nav a:hover{color:var(--fg)}
-.sp{flex:1}
-.pill{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:11px 24px;font-weight:700;font-size:calc(var(--fs)*0.9375);letter-spacing:-.01em;background:linear-gradient(90deg,#6ff25f,var(--accent-2));color:var(--accent-ink);transition:transform .2s,box-shadow .2s}
-.pill:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(94,224,90,.28)}
-.pill.sm{padding:8px 18px;font-size:calc(var(--fs)*0.875)}
-.ghost{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 22px;font-weight:600;font-size:calc(var(--fs)*0.9375);border:1px solid #2c2c2c;color:var(--fg)}
-.ghost:hover{border-color:var(--accent)}
-
-.hero{position:relative;margin-top:8px;border-radius:20px;overflow:hidden;background:#000;isolation:isolate}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transform:scale(1.04)}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,5,5,.94) 0%,rgba(5,5,5,.55) 46%,rgba(5,5,5,.05) 78%),linear-gradient(0deg,rgba(5,5,5,.8),transparent 38%)}
-.hero-in{padding:clamp(48px,9vw,120px) clamp(22px,5vw,64px) clamp(40px,6vw,72px);max-width:660px}
-.tag{font-family:var(--mono);font-size:calc(var(--fs)*0.75);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-h1{font-size:clamp(38px,6.2vw,72px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:16px 0 18px;text-wrap:balance}
-.lede{font-size:clamp(16px,1.6vw,19px);color:#c9c9c9;max-width:46ch;margin:0 0 30px}
-.cta{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.ver{font-family:var(--mono);font-size:calc(var(--fs)*0.75);letter-spacing:.16em;color:var(--muted)}
-
-
-/* Hero mosaic: four interlocking panels cut from one 1200x700 sheet. Seams are shared polylines (a thick gap stroke on top); panel outlines are path() clips built by script. */
-.mosaic{--edge:#3a3a3a;position:relative;margin-top:0;aspect-ratio:1200/700;isolation:isolate;filter:drop-shadow(0 14px 22px rgba(0,0,0,.55)) drop-shadow(0 2px 5px rgba(0,0,0,.45))}
-#mosaic{aspect-ratio:1200/700;container-type:inline-size}
-.mosaic .seams{display:none!important}
-#mosaic{width:min(calc(100vw - 48px),max(1680px,88vw));left:50%;transform:translateX(-50%);margin-top:4px}
-.mosaic .p{position:absolute;inset:0;overflow:hidden;border-radius:20px}
-.mosaic .seams{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
-.mosaic .seams polyline{fill:none;stroke:var(--bg);stroke-width:12px;stroke-linejoin:round;stroke-linecap:butt;vector-effect:non-scaling-stroke}
-.p-media{background:#141414;z-index:1}
-.p-media video{position:absolute;left:34.6%;top:0;width:65.4%;height:65.7%;object-fit:cover;transform:scale(1.04)}
-.p-wide{background:#000;z-index:1}
-.p-wide video{position:absolute;left:0;top:50%;width:72.5%;height:50%;object-fit:cover;object-position:50% 0;filter:brightness(.8) saturate(.92)}
-.p-title{background:linear-gradient(160deg,#202020,#0f0f0f 78%);z-index:2}
-.p-prod{background:linear-gradient(200deg,#242424,#101010 78%);z-index:2}
-.p-title .in{position:absolute;left:0;top:0;width:41.7%;height:50%;padding:clamp(16px,2.2vw,32px) 0 clamp(26px,3vw,44px) 3.4%;display:flex;flex-direction:column;justify-content:center;gap:4px}
-.p-title .tag{font-size:clamp(10px,.9vw,12px)}
-.p-title h1{font-size:clamp(48px,9.6vw,260px);line-height:.92;letter-spacing:-.045em;color:#fff;margin:0 0 10px}
-.p-title .mini{display:flex;gap:14px;align-items:flex-start;margin:0 0 16px}
-.p-title .thumb{border-radius:12px;width:clamp(48px,6vw,84px);aspect-ratio:1;object-fit:cover;flex:none;background:#000}
-.p-title .lede{margin:0 0 clamp(14px,1.8vw,26px);font-size:clamp(15px,2vw,48px);line-height:1.3;color:#c1c1c1;max-width:26ch}
-.p-prod .in{position:absolute;left:75%;top:65.7%;width:23%;height:34.3%;display:flex;flex-direction:column;gap:8px;justify-content:center}
-.p-prod .price{font-size:clamp(26px,3.2vw,42px);font-weight:700;letter-spacing:-.03em;line-height:1}
-.p-prod .price small{font-size:calc(var(--fs)*0.8125);color:var(--muted);font-weight:500;letter-spacing:0}
-.p-prod p{margin:0;color:#ececec;font-size:clamp(14.5px,1.3vw,18px);line-height:1.4}
-.p-prod .more{align-self:flex-start;margin-top:4px;font-family:var(--mono);font-size:calc(var(--fs)*.9);font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#8ff58a;border-bottom:1px solid #4a6a48;padding-bottom:2px}
-.p-prod .more:hover{border-color:var(--accent)}
-.mosaic .chip{position:absolute;font-family:var(--mono);font-size:calc(var(--fs)*0.6562);letter-spacing:.16em;color:#e1e1e1;background:rgba(5,5,5,.62);border:1px solid #343434;border-radius:99px;padding:3px 10px;backdrop-filter:blur(6px)}
-.c-media{right:3%;top:3%}
-.c-wide{left:2%;bottom:4%}
-@media (max-width:980px){
-  #mosaic{width:auto;left:0;transform:none}
-  .mosaic{aspect-ratio:auto;display:grid;gap:10px}
-  .mosaic .seams{display:none}
-  .mosaic .p{position:relative;inset:auto}
-  .p-media{order:2;min-height:56vw}.p-media video{left:0;width:100%;height:100%}
-  .p-title{order:1}.p-title .in,.p-prod .in{position:static;width:auto;height:auto;padding:22px}
-  .p-wide{order:3}.p-wide video{position:static;width:100%;height:auto;aspect-ratio:1280/750}
-  .p-prod{order:4}.p-prod .in{justify-content:flex-start}
-  .c-wide{bottom:auto;top:12px}
-}
-.wm{aspect-ratio:1200/940;margin-top:0;container-type:inline-size}
-.wm .p{background:#000;z-index:1}
-.wm .p-a video{position:absolute;left:0;top:0;width:58.3%;height:45.7%;object-fit:cover}
-.wm .p-b video{position:absolute;left:56.4%;top:0;width:25.7%;height:31.9%;object-fit:cover}
-.wm .p-t{background:linear-gradient(200deg,#202020,#0b0b0b 70%)}
-.wm .p-t .in{position:absolute;left:84.5%;top:0;width:15.5%;height:31.9%;display:flex;flex-direction:column;justify-content:center;gap:0;font-weight:800;letter-spacing:-.045em;line-height:.9;font-size:clamp(14px,2.7vw,40px);font-size:clamp(14px,3.3cqw,110px);color:#fff}
-.wm .p-t .g,.wm .p-f .g{color:var(--accent)}
-.wm .p-f{background:linear-gradient(160deg,#202020,#0b0b0b 70%)}
-.wm .p-f .in{position:absolute;left:0;top:34%;width:25%;height:25.5%;padding:0 0 0 3%;display:flex;flex-direction:column;justify-content:center;font-weight:800;letter-spacing:-.045em;line-height:.92;font-size:clamp(16px,3.1vw,44px);font-size:clamp(16px,3.1cqw,110px);color:#fff}
-.wm .p-f .in span{display:block}
-.wm .p-t .in span{display:block}
-.wm .p-e video{position:absolute;left:52.5%;top:26.6%;width:47.5%;height:26.6%;object-fit:cover}
-.wm .p-e .chip{right:3%;top:28.8%}
-.wm .p-c video{position:absolute;left:0;top:45.7%;width:75%;height:54.3%;object-fit:cover;object-position:50% 50%}
-.wm .p-d video{position:absolute;left:71.7%;top:53.2%;width:28.3%;height:38.3%;object-fit:cover}
-.wm .chip{z-index:3}
-.wm .p-a .chip{left:3%;top:4%}
-.wm .p-b .chip{right:auto;left:59.5%;top:3.5%}
-.wm .p-c .chip{left:3%;bottom:12.5%}
-.wm .p-d .chip{right:3%;bottom:12.5%}
-@media (max-width:980px){
-  .wm{aspect-ratio:auto}
-  .wm .p video{position:static!important;width:100%!important;height:auto!important;aspect-ratio:var(--ar);display:block}
-  .wm .p .chip{position:absolute!important;left:12px!important;right:auto!important;top:12px!important;bottom:auto!important}
-  .wm .p-f .in{position:static;width:auto;height:auto;padding:22px;flex-direction:row;gap:.3em;font-size:calc(var(--fs)*2.25);line-height:1}
-  .wm .p-t .in{position:static;width:auto;height:auto;padding:22px;flex-direction:row;gap:.3em;font-size:calc(var(--fs)*2.25);line-height:1}
-}
-/* Scroll effects: panels assemble from offset positions, cards rise in, videos drift, a hairline tracks progress. All gated by JS and reduced motion. */
-.prog{position:fixed;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:40;pointer-events:none}
-.rv{opacity:0;transform:translate(var(--tx,0),var(--ty,26px));transition:opacity .7s ease,transform .8s cubic-bezier(.2,.75,.2,1);transition-delay:var(--d,0s)}
-.rv.in{opacity:1;transform:none}
-.rv.now{transition:none!important}
-.bar nav a.on{color:var(--fg)}
-.bar nav a.on::after{content:"";display:block;height:2px;margin-top:3px;background:var(--accent)}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.prog{display:none}}
-/* Violet, the colour of AZRA's own UI, kept to about 5%: small marks only. */
-.mosaic .chip::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;background:var(--violet);vertical-align:1px;clip-path:polygon(0 0,100% 0,100% 60%,60% 100%,0 100%)}
-.prog{background:linear-gradient(90deg,var(--accent),var(--accent-2) 70%,var(--violet))}
-.bar nav a.on::after{background:var(--violet)}
-.ghost:hover{border-color:var(--violet)}
-.feat .k em{color:var(--violet-2)}
-.feat:hover .k em{color:#fff}
-.wm .p-f .g{color:var(--violet-2)}
-.p-prod .ver{color:#cdbfff;font-size:calc(var(--fs)*.9);font-weight:500}
-:focus-visible{outline-color:var(--violet)}
-/* Backdrop: soft smoky light streaks coming in from the edges (same green, teal and violet as before) under a coarse, soft film grain. Fixed behind everything. */
-#bgField{position:fixed;left:0;top:0;width:100%;height:120vh;z-index:-2;pointer-events:none;opacity:1;will-change:transform}
-body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.15;mix-blend-mode:screen;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feGaussianBlur stdDeviation='.45'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 -.15'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-
-/* Join the list: one angular panel, same cut corners as the sheets. */
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.join{--c:34px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(26px,4vw,52px);background:linear-gradient(160deg,#202020,#0e0e0e 75%);box-shadow:inset 0 0 0 1px #2a2a2a;
-  clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))}
-.join h2{font-size:clamp(34px,5vw,64px);letter-spacing:-.045em;line-height:.95;margin:0 0 12px;color:#fff}
-.join-copy p{margin:0;color:#b2b2b2;max-width:38ch}
-.join-row{display:flex;gap:10px;flex-wrap:wrap}
-.join-row input{flex:1 1 220px;min-width:0;background:#0a0a0a;border:1px solid #343434;color:var(--fg);font:inherit;padding:12px 16px;border-radius:999px}
-.join-row input::placeholder{color:#6b6b6b}
-.join-row input:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 3px rgba(124,92,255,.22)}
-.join-row .pill{border:0;cursor:pointer;font-family:inherit}
-.join-row .pill[disabled]{opacity:.6;cursor:default}
-.join-note{margin:10px 4px 0;font-family:var(--mono);font-size:calc(var(--fs)*0.75);letter-spacing:.04em;color:#8c8c8c}
-.join-note.ok{color:var(--accent)}
-.join-note.err{color:#ff7a7a}
-@media (max-width:860px){.join{grid-template-columns:1fr}}
-/* Title panel depth: a blurred, desaturated clip drifting behind the name, a vignette, and fine HUD marks (hairlines, a crosshair, tiny mono labels). */
-.p-title .blur{position:absolute;left:4%;top:-8.7%;width:44%;height:67%;object-fit:cover;filter:grayscale(1) contrast(1.35) brightness(1.1) blur(26px);opacity:.62;mix-blend-mode:screen;transform:scale(1.35);animation:blobdrift 22s ease-in-out infinite alternate}
-@keyframes blobdrift{from{transform:scale(1.35) translate(-4%,2%)}to{transform:scale(1.5) translate(5%,-3%)}}
-.p-title::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 30% 37% at 22% 24%,transparent 0,rgba(8,8,8,.6) 100%),linear-gradient(180deg,rgba(8,8,8,.2) 0,rgba(8,8,8,.2) 32%,transparent 50%)}
-.p-title .in{z-index:3}
-.p-title .hud{position:absolute;inset:0;z-index:4;pointer-events:none;font-family:var(--mono);font-size:clamp(7px,.85cqw,24px);letter-spacing:.14em;color:rgba(235,235,235,.62);text-transform:uppercase}
-.p-title .hud span{position:absolute;white-space:nowrap}
-.hud .h1{left:3.4%;top:3.4%}
-.hud .h2{left:33.6%;top:3.4%}
-.hud .h3{left:3.4%;top:45.6%}
-.hud i{position:absolute;display:block;background:rgba(235,235,235,.22)}
-.hud .hl{left:0;top:40.4%;width:40.6%;height:1px}
-.hud .vl{left:36.2%;top:0;width:1px;height:46%}
-.hud .cx{left:calc(36.2% - 6px);top:calc(40.4% - 6px);width:13px;height:13px;background:none;border:1px solid rgba(235,235,235,.4)}
-@media (max-width:980px){.p-title .blur{left:0;top:0;width:100%;height:100%}.p-title .hud{display:none}}
-@media (prefers-reduced-motion:reduce){.p-title .blur{animation:none}}
-/* Same depth treatment on the two text pockets: blurred desaturated clip, vignette, a tiny mono label. */
-.wm .p-t .blur,.wm .p-f .blur{position:absolute;object-fit:cover;filter:grayscale(1) contrast(1.35) brightness(1.1) blur(24px);opacity:.58;mix-blend-mode:screen;transform:scale(1.35);animation:blobdrift 24s ease-in-out infinite alternate}
-.wm .p-t .blur{left:76%;top:-5.5%;width:28%;height:38.5%}
-.wm .p-f .blur{left:-4%;top:30.2%;width:32%;height:33%;animation-duration:19s;animation-direction:alternate-reverse}
-.wm .p-t::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 14% 20% at 88.5% 16%,transparent 0,rgba(8,8,8,.6) 100%)}
-.wm .p-f::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 15% 18% at 12.5% 46.7%,transparent 0,rgba(8,8,8,.6) 100%)}
-.wm .p-t .in,.wm .p-f .in{z-index:3}
-.wm .hudl{position:absolute;z-index:4;font-family:var(--mono);font-size:clamp(7px,.8cqw,22px);letter-spacing:.14em;color:rgba(235,235,235,.6);text-transform:uppercase;pointer-events:none;white-space:nowrap}
-@media (max-width:980px){.wm .p-t .blur,.wm .p-f .blur{left:0;top:0;width:100%;height:100%}.wm .hudl{display:none}}
-@media (prefers-reduced-motion:reduce){.wm .p-t .blur,.wm .p-f .blur{animation:none}}
-/* The big panel carries a trapezoid extension of its own (same shape, no gap), with a small technical readout inside it. */
-.wm .p-c .rd{position:absolute;left:44%;top:91.8%;width:28%;height:8%;z-index:3;display:flex;flex-direction:column;justify-content:center;gap:2px;font-family:var(--mono);font-size:clamp(7px,.9cqw,26px);letter-spacing:.14em;color:rgba(235,235,235,.78);white-space:nowrap}
-.wm .p-c .rd span:last-child{color:var(--violet-2)}
-@media (max-width:980px){.wm .p-c .rd{display:none}}
-/* Playable selection pie, drawn like the app's own: dark squared items with a square icon and a number, a small POLY hub, faint spokes, small tiles on the diagonals, a yellow pointer dot. */
-.pie{position:absolute;left:72.5%;top:65.7%;width:0;height:0;z-index:9;font-family:var(--display);transform:scale(var(--ps,1))}
-.pie-hub{position:absolute;left:-23px;top:-23px;width:46px;height:46px;border-radius:50%;border:1px solid #3d3d3d;background:#1c1c1c;color:#d9d9d9;font:600 10px/1 var(--display);letter-spacing:.04em;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.55);transition:border-color .2s,transform .2s}
-.pie-hub:hover{border-color:#8a8a8a;transform:scale(1.05)}
-.pie-hub::before{content:"";position:absolute;inset:-9px;border-radius:50%;border:1px solid rgba(255,255,255,.35);animation:pieping 2.6s ease-out infinite}
-.pie[data-open="true"] .pie-hub::before{animation:none;opacity:0}
-@keyframes pieping{0%{transform:scale(.85);opacity:.8}100%{transform:scale(1.8);opacity:0}}
-.pie-hint{position:absolute;left:50%;top:38px;transform:translateX(-50%);white-space:nowrap;font-family:var(--mono);font-size:calc(var(--fs)*0.625);letter-spacing:.16em;color:#bdbdbd;pointer-events:none;transition:opacity .2s}
-.pie[data-open="true"] .pie-hint{opacity:0}
-.pie-spokes{position:absolute;left:0;top:0;width:0;height:0;opacity:0;transition:opacity .2s}
-.pie[data-open="true"] .pie-spokes{opacity:1}
-.pie-spokes i{position:absolute;left:0;top:0;width:44px;height:1px;background:linear-gradient(90deg,rgba(150,150,150,.5),transparent);transform-origin:0 50%;transform:rotate(var(--a)) translateX(26px)}
-.pie-item,.pie-chip,.pie-tile{position:absolute;left:0;top:0;display:flex;align-items:center;gap:9px;white-space:nowrap;background:#262626;border:1px solid #3a3a3a;border-radius:6px;color:#f1f1f1;font:600 13px/1 var(--display);padding:9px 12px;opacity:0;pointer-events:none;transform:translate(-50%,-50%) translate(var(--x),var(--y)) scale(.6);transition:transform .2s cubic-bezier(.2,.8,.25,1.15),opacity .15s,border-color .15s,box-shadow .15s;transition-delay:var(--d,0s)}
-.pie-item{cursor:pointer}
-.pie-tile{padding:10px;border-radius:5px;background:#232323}
-.pie[data-open="true"] .pie-item,.pie[data-open="true"] .pie-tile{opacity:1;transform:translate(-50%,-50%) translate(var(--x),var(--y)) scale(1)}
-.pie[data-open="true"] .pie-item{pointer-events:auto}
-.pie u{display:block;width:9px;height:9px;border:1.5px solid #cfcfcf;border-radius:1px;flex:none}
-.pie-item[data-k="4"] u{background:#9a9a9a;border-color:#9a9a9a}
-.pie-item i{font-style:normal;font-size:calc(var(--fs)*0.625);font-weight:500;color:#7a7a7a}
-.pie-item:hover{border-color:#6a6a6a}
-.pie-item.on{border-color:#e8a53d;box-shadow:0 0 0 2px rgba(232,165,61,.28),0 0 14px rgba(232,165,61,.25)}
-.pie-dot{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#f4c20d;box-shadow:0 0 0 1px rgba(0,0,0,.5);pointer-events:none;opacity:0;transform:translate(-50%,-50%) translate(var(--dx,0px),var(--dy,-54px));transition:opacity .12s,transform .05s linear;z-index:2}
-
-.pie-sub .pie-chip{font-size:calc(var(--fs)*0.75);font-weight:500;padding:8px 12px}
-.pie-sub.show .pie-chip{opacity:1;pointer-events:auto;cursor:pointer;transform:translate(-50%,-50%) translate(var(--x),var(--y)) scale(1)}
-.pie-chip u{width:8px;height:8px}
-.pie-chip:hover,.pie-chip.picked{border-color:#e8a53d;background:#2e2a22}
-.pie-note{position:absolute;left:50%;top:-150px;transform:translateX(-50%);white-space:nowrap;font-family:var(--mono);font-size:calc(var(--fs)*0.625);letter-spacing:.14em;color:#e0e0e0;opacity:0;transition:opacity .2s;pointer-events:none}
-.pie-note.show{opacity:1}
-@media (max-width:980px){.pie{display:none}}
-@media (prefers-reduced-motion:reduce){.pie-hub::before{animation:none}.pie-item,.pie-chip,.pie-tile{transition:none}}
-/* The top-right panel shows the real AZRA interface around the live viewport clip: the screenshot is the frame, the video fills its viewport area. */
-.p-media .uiw{position:absolute;left:34.6%;top:0;width:65.4%;height:65.7%;overflow:hidden}
-.p-media .uin{position:absolute;right:0;top:0;height:100%;aspect-ratio:2000/1070}
-.p-media .uiimg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.p-media .vp{position:absolute;left:6.5%;top:4.4%;width:83.75%;height:79.1%;overflow:hidden;background:#0a0a0a}
-.p-media .vp video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-@media (max-width:980px){.p-media .uiw{left:0;width:100%;height:100%}.p-media .uin{left:0;right:auto;width:100%;height:auto}}
-.p-title .lede{margin-bottom:4px!important}
-.p-title .sub2{margin:0 0 clamp(14px,1.8vw,26px);font-size:clamp(12px,1.25vw,24px);color:#a3a3a3;line-height:1.35;max-width:36ch}
-/* Interface screenshot: the real UI in one angular panel. */
-.uishot-w{filter:drop-shadow(0 14px 22px rgba(0,0,0,.55)) drop-shadow(0 2px 5px rgba(0,0,0,.45))}
-.uishot{margin:0;background:#161616;clip-path:polygon(34px 0,100% 0,100% calc(100% - 34px),calc(100% - 34px) 100%,0 100%,0 34px)}
-.uishot img{display:block;width:100%;height:auto}
-section{padding:clamp(56px,9vw,110px) 0 0}
-h2{font-size:clamp(26px,3.6vw,76px);line-height:1.1;letter-spacing:-.03em;font-weight:700;margin:0 0 10px;text-wrap:balance}
-.sub{color:var(--muted);max-width:56ch;margin:0 0 34px}
-.clips{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
-.clip{position:relative;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:16/10}
-.clip video{width:100%;height:100%;object-fit:cover;display:block}
-.clip figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(0deg,rgba(0,0,0,.82),transparent);font-size:calc(var(--fs)*0.8125);color:#d6d6d6}
-.clip figcaption b{display:block;font-weight:600;color:var(--fg);font-size:calc(var(--fs)*0.875)}
-.clip.tall{aspect-ratio:auto}
-.stack{display:grid;gap:18px}
-.clips3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.clips2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
-.clips3 .clip,.clips2 .clip{aspect-ratio:1200/740}
-.clips2 .clip{aspect-ratio:16/9}
-/* Work: one featured clip, a poly trio, then an asymmetric SDF pair. Each video box takes its file's own aspect ratio, so nothing is cropped. */
-.work{--g:16px;--r:14px;--line-hi:#353535;--shot:#0b0b0b;display:grid;gap:var(--g)}
-.legend{display:flex;gap:8px 22px;flex-wrap:wrap;margin:-14px 0 26px;font-family:var(--mono);font-size:calc(var(--fs)*0.6875);letter-spacing:.14em;color:var(--muted)}
-.row{display:grid;gap:var(--g);align-items:stretch}
-.row-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.row-asym{grid-template-columns:minmax(0,2.58fr) minmax(0,1fr)}
-.row-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.col{display:flex;flex-direction:column;gap:var(--g);min-width:0}
-.col .shot{flex:1 1 auto}
-.shot{margin:0;min-width:0;display:flex;flex-direction:column;background:var(--shot);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:border-color .2s,transform .2s}
-.shot:hover{border-color:var(--line-hi);transform:translateY(-2px)}
-.shot video{display:block;width:100%;height:auto;aspect-ratio:var(--ar);max-width:100%;object-fit:contain;background:#000;border-bottom:1px solid var(--line)}
-.shot figcaption{padding:13px 16px 15px;display:grid;gap:5px;min-width:0}
-.meta{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:calc(var(--fs)*0.6562);letter-spacing:.14em;color:var(--muted)}
-.kind{display:inline-flex;align-items:center;gap:7px;color:var(--fg)}
-.kind::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--k)}
-.kind.poly{--k:var(--accent-2)}
-.kind.sdf{--k:var(--accent)}
-.dur{margin-left:auto;font-variant-numeric:tabular-nums}
-.shot h3{margin:0;font-size:calc(var(--fs)*0.9375);font-weight:600;letter-spacing:-.01em;line-height:1.3}
-.shot p{margin:0;font-size:calc(var(--fs)*0.8438);line-height:1.5;color:var(--muted)}
-.feature figcaption{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:28px;align-items:end;padding:18px 22px 20px}
-.feature .meta{grid-column:1/-1}
-.feature h3{font-size:clamp(18px,2vw,22px)}
-.feature p{font-size:calc(var(--fs)*0.9062);max-width:52ch}
-@media (max-width:1080px){
-  .row-asym{grid-template-columns:minmax(0,1fr)!important}
-  .col{display:grid;grid-template-columns:minmax(0,1.778fr) minmax(0,1.622fr)}
-}
-@media (max-width:600px){.col{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:860px){
-  .row-3,.row-2{grid-template-columns:minmax(0,1fr)}
-  .feature figcaption{grid-template-columns:minmax(0,1fr);padding:13px 16px 15px}
-  .feature h3{font-size:calc(var(--fs)*1)}
-}
-@media (prefers-reduced-motion:reduce){.shot{transition:none}.shot:hover{transform:none}}
-.feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
-.feat{--c:22px;position:relative;background:linear-gradient(160deg,#131313,#0a0a0a 70%);box-shadow:inset 0 0 0 1px #252525;padding:18px 18px 22px;min-height:178px;display:flex;flex-direction:column;
-  clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)))}
-.feat:nth-child(even){clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))}
-.feat:hover{background:linear-gradient(160deg,#1b1b1b,#0c0c0c 70%)}
-.feat .k{display:flex;justify-content:space-between;font-family:var(--mono);font-size:calc(var(--fs)*0.6875);letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
-.feat .k em{font-style:normal;color:#545454}
-.feat h3{margin:auto 0 6px;padding-top:26px;font-size:calc(var(--fs)*1.125);letter-spacing:-.015em;color:#fff}
-.feat p{margin:0;color:var(--muted);font-size:calc(var(--fs)*0.8438);line-height:1.5}
-.get{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.plan{border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--surface);display:flex;flex-direction:column;gap:12px}
-.plan.main{border-color:#3e3e3e}
-.plan h3{margin:0;font-size:calc(var(--fs)*1.25)}
-.price{font-size:calc(var(--fs)*2.125);font-weight:700;letter-spacing:-.03em}
-.price small{font-size:calc(var(--fs)*0.875);color:var(--muted);font-weight:500;letter-spacing:0}
-.plan ul{margin:0;padding:0 0 6px;list-style:none;color:#c4c4c4;font-size:calc(var(--fs)*0.9062);display:grid;gap:8px}
-.plan li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:10px;vertical-align:2px}
-.plan .pill,.plan .ghost{align-self:flex-start;margin-top:auto}
-footer{margin-top:clamp(56px,9vw,110px);padding:28px 0 40px;border-top:1px solid var(--line);display:flex;gap:22px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:calc(var(--fs)*0.875)}
-footer a:hover{color:var(--fg)}
-footer .sp{flex:1}
-@media (max-width:860px){
-  .clips{grid-template-columns:1fr}
-  .clips3{grid-template-columns:1fr}
-  .clips2{grid-template-columns:1fr}
-  .feats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .get{grid-template-columns:1fr}
-  .bar nav{display:none}
-  .bar{width:auto;margin:8px 0 10px;transform:none;padding:10px 16px}
-  .hero::after{background:linear-gradient(0deg,rgba(5,5,5,.92) 8%,rgba(5,5,5,.35) 70%)}
-}
-@media (max-width:480px){.feats{grid-template-columns:1fr}.bar{gap:12px}}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pill{transition:none}}
-@media (min-width:2200px){#mosaic,.bar{width:min(calc(100vw - 48px),88vw,calc((100vh - 110px)*1.7143))}}
-/* Wide screens: the Work section breaks out to the page width, panels sit on the left and a tall panel fills the right. */
-.work-grid{display:block}
-.side-w{display:none}
-@media (min-width:1800px){
-  #work{width:min(calc(100vw - 48px),max(1680px,88vw));margin-left:50%;transform:translateX(-50%)}
-  .work-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(14px,1.6vw,36px);align-items:start}.work-grid>.wm{width:100%;min-width:0;max-width:100%;align-self:start}
-  .side-w{position:relative;align-self:stretch;min-width:0;display:block;container-type:inline-size;filter:drop-shadow(0 14px 22px rgba(0,0,0,.55)) drop-shadow(0 2px 5px rgba(0,0,0,.45))}
-  .side{position:absolute;inset:0;overflow:hidden;background:linear-gradient(200deg,#262626,#0e0e0e 70%);
-    clip-path:polygon(0 56px,56px 0,100% 0,100% calc(100% - 56px),calc(100% - 56px) 100%,0 100%)}
-  .side .blur{position:absolute;left:-10%;top:-6%;width:130%;height:62%;object-fit:cover;filter:grayscale(1) contrast(1.35) brightness(1.1) blur(30px);opacity:.55;mix-blend-mode:screen;transform:scale(1.3);animation:blobdrift 26s ease-in-out infinite alternate}
-  .side::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 40% at 50% 22%,transparent 0,rgba(8,8,8,.55) 100%),linear-gradient(180deg,transparent 40%,rgba(8,8,8,.5))}
-  .side-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;padding:clamp(28px,3.4vw,72px) clamp(26px,3.2vw,68px);gap:clamp(18px,2vw,40px)}
-  .side-tag{font-family:var(--mono);font-size:calc(var(--fs)*.72);letter-spacing:.16em;color:rgba(235,235,235,.65)}
-  .side h3{margin:0;font-size:clamp(40px,15cqw,170px);line-height:.92;letter-spacing:-.045em;font-weight:800;color:#fff}
-  .side ul{list-style:none;margin:auto 0 0;padding:0;display:grid;gap:0}
-  .side li{display:grid;gap:4px;padding:clamp(12px,1.2vw,26px) 0;border-top:1px solid rgba(255,255,255,.14)}
-  .side li b{font-size:calc(var(--fs)*1.1);letter-spacing:-.01em;color:#fff}
-  .side li:nth-child(odd) b{color:var(--violet-2)}
-  .side li span{font-size:calc(var(--fs)*.85);line-height:1.4;color:#b4b4b4;max-width:34ch}
-}
-@media (prefers-reduced-motion:reduce){.side .blur{animation:none}}
-/* Hero proposals (mockup): a switcher above the fold. Current = the mosaic; A, B, C = three alternatives. Same cut-corner panel language as the rest of the page. */
-main[data-hero]:not([data-hero="cur"]) #mosaic{display:none}
-.hv-switch{display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center;margin:4px auto 12px;padding:5px;width:max-content;max-width:100%;background:#101010;border:1px solid #2a2a2a;border-radius:999px}
-.hv-switch .hv-lab{font-family:var(--mono);font-size:calc(var(--fs)*.65);letter-spacing:.16em;color:var(--muted);padding:0 12px 0 14px}
-.hv-switch button{font:600 calc(var(--fs)*.8)/1 var(--display);color:#bdbdbd;background:transparent;border:0;border-radius:999px;padding:10px 15px;cursor:pointer;transition:color .2s,background .2s}
-.hv-switch button:hover{color:#fff}
-.hv-switch button[aria-selected="true"]{background:linear-gradient(90deg,#6ff25f,var(--accent-2));color:var(--accent-ink)}
-.hv-w{position:relative;width:min(calc(100vw - 48px),max(1680px,88vw));left:50%;transform:translateX(-50%);filter:drop-shadow(0 14px 22px rgba(0,0,0,.55)) drop-shadow(0 2px 5px rgba(0,0,0,.45))}
-.hv{--c:34px;position:relative;overflow:hidden;isolation:isolate;height:clamp(500px,calc(100vh - 170px),920px);background:#0b0b0b;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c))}
-.hv-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;background:#000}
-.hv-vslot{position:absolute;inset:0}
-.hv-shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(5,5,5,.93) 0,rgba(5,5,5,.5) 38%,transparent 64%),linear-gradient(0deg,rgba(5,5,5,.8),transparent 36%)}
-.hv-copy{position:absolute;left:clamp(22px,4vw,64px);top:46%;transform:translateY(-50%);max-width:min(600px,46%);z-index:3;pointer-events:none}
-.hv-copy .cta{pointer-events:auto}
-.hv h1{font-size:clamp(42px,5.8vw,112px);line-height:.96;letter-spacing:-.045em;color:#fff;margin:14px 0 14px}
-.hv .lede{font-size:clamp(16px,1.7vw,30px);color:#cfcfcf;margin:0 0 26px;max-width:30ch}
-.hv-chip{position:absolute;z-index:4;font-family:var(--mono);font-size:calc(var(--fs)*.66);letter-spacing:.16em;color:#e1e1e1;background:rgba(5,5,5,.62);border:1px solid #343434;border-radius:99px;padding:4px 11px;backdrop-filter:blur(6px);white-space:nowrap}
-.hv-chip::before{content:"";display:inline-block;width:6px;height:6px;margin-right:8px;background:var(--violet);vertical-align:1px;clip-path:polygon(0 0,100% 0,100% 60%,60% 100%,0 100%)}
-/* A: scrub the resolution */
-.hv-ctl{position:absolute;left:clamp(22px,4vw,64px);right:clamp(22px,4vw,64px);bottom:clamp(20px,3vw,42px);z-index:3;display:grid;gap:6px}
-.hv-read{display:flex;align-items:baseline;gap:16px;font-family:var(--mono);font-size:calc(var(--fs)*.7);letter-spacing:.16em;color:#bdbdbd}
-.hv-read b{font:700 clamp(36px,5.4vw,100px)/1 var(--display);letter-spacing:-.045em;color:#fff;font-variant-numeric:tabular-nums}
-.hv-read em{font-style:normal;margin-left:auto;color:var(--violet-2)}
-.hv-ctl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;margin:0;background:transparent;cursor:ew-resize;touch-action:pan-y}
-.hv-ctl input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--accent) var(--v,0%),#3a3a3a var(--v,0%))}
-.hv-ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-10.5px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 7px rgba(94,224,90,.25)}
-.hv-ctl input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:#3a3a3a}
-.hv-ctl input[type=range]::-moz-range-progress{height:3px;border-radius:2px;background:var(--accent)}
-.hv-ctl input[type=range]::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 7px rgba(94,224,90,.25)}
-.hv-ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:calc(var(--fs)*.62);letter-spacing:.14em;color:#7d7d7d}
-/* B: the cut follows the cursor, primitives on the left, textured render on the right */
-.hv-b{cursor:ew-resize;touch-action:pan-y;--x:55%}
-.hv-b .hv-shade{background:linear-gradient(0deg,rgba(5,5,5,.9),transparent 42%),linear-gradient(90deg,rgba(5,5,5,.55),transparent 40%)}
-.hv-top{position:absolute;inset:0;z-index:-1;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.hv-top .hv-vid{z-index:0;filter:grayscale(1) contrast(1.4) brightness(.92)}
-.hv-grid{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 30px),repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 30px)}
-.hv-cut{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:#fff;z-index:2;box-shadow:0 0 22px rgba(255,255,255,.55);pointer-events:none}
-.hv-cut b{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#111;border:1px solid #fff;display:grid;place-items:center;font:600 16px/1 var(--mono);color:#fff;letter-spacing:.1em}
-.hv-b .hv-copy{top:auto;bottom:clamp(24px,4vw,56px);transform:none}
-.hv-b .hv-chip.l{left:clamp(22px,3vw,44px);top:clamp(18px,2.4vw,32px)}
-.hv-b .hv-chip.r{right:clamp(22px,3vw,44px);top:clamp(18px,2.4vw,32px)}
-.hv-hint{position:absolute;z-index:3;right:clamp(22px,3vw,44px);bottom:clamp(22px,3vw,40px);font-family:var(--mono);font-size:calc(var(--fs)*.66);letter-spacing:.16em;color:#d0d0d0;pointer-events:none}
-/* C: one object, four rooms */
-.hv-c{display:grid;grid-template-columns:minmax(320px,.8fr) minmax(0,1.6fr);background:#0b0b0b}
-.hv-cside{position:relative;z-index:1;padding:clamp(24px,3.4vw,56px);display:flex;flex-direction:column;gap:6px;min-width:0;background:linear-gradient(160deg,#1d1d1d,#0d0d0d 78%)}
-.hv-cside .lede{max-width:24ch}
-.hv-cstage{position:relative;min-width:0;background:#000;overflow:hidden}
-.hv-cstage .hv-vid{z-index:0}
-.hv-cstage .hv-chip{left:clamp(16px,2vw,28px);bottom:clamp(16px,2vw,28px)}
-.hv-cstage .hv-chip.m{left:auto;right:clamp(16px,2vw,28px);top:clamp(16px,2vw,28px);bottom:auto;color:#f4c20d;border-color:#5a4a12}
-.hv-tabs{display:grid;margin-top:auto}
-.hv-tab{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:2.4em 1fr auto;gap:3px 8px;align-items:baseline;padding:13px 0;border-top:1px solid rgba(255,255,255,.14);cursor:pointer}
-.hv-tab:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
-.hv-tab i{font:500 calc(var(--fs)*.66)/1 var(--mono);font-style:normal;color:#6a6a6a;letter-spacing:.12em}
-.hv-tab b{font-size:calc(var(--fs)*1.1);letter-spacing:.06em;color:#9a9a9a;transition:color .2s}
-.hv-tab em{font:500 calc(var(--fs)*.6)/1 var(--mono);font-style:normal;letter-spacing:.14em;color:var(--violet-2)}
-.hv-tab span{grid-column:2/-1;display:none;font-size:calc(var(--fs)*.84);line-height:1.4;color:#b4b4b4}
-.hv-tab[aria-selected="true"] b{color:#fff}
-.hv-tab[aria-selected="true"] span{display:block}
-.hv-tab::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:calc(var(--pg,0)*100%);background:var(--violet)}
-.hv-tab:hover b{color:#fff}
-@media (max-width:860px){
-  .hv-w{width:auto;left:0;transform:none}
-  .hv{height:auto;min-height:560px}
-  .hv-a{display:flex;flex-direction:column;justify-content:flex-end;min-height:640px}
-  .hv-copy{position:relative;left:auto;top:auto;transform:none;max-width:none;padding:24px 22px 8px}
-  .hv-ctl{position:relative;left:auto;right:auto;bottom:auto;padding:8px 22px 24px}
-  .hv-b{min-height:600px;display:flex;flex-direction:column;justify-content:flex-end}
-  .hv-b .hv-copy{position:relative;bottom:auto;padding:24px 22px 64px}
-  .hv-c{grid-template-columns:1fr}
-  .hv-cstage{order:-1;aspect-ratio:16/10}
-}
-@media (prefers-reduced-motion:reduce){.hv-tab b,.hv-switch button{transition:none}}
-/* D: calm poster. One still frame, a huge wordmark, small mono corners. No motion. */
-.hv-d{display:grid;place-items:center;background:#060606}
-.hv-d .hv-vid{z-index:-3;filter:grayscale(1) contrast(1.2) brightness(.78);opacity:.8;object-position:60% 50%}
-.hv-d .hv-shade{background:radial-gradient(ellipse 60% 55% at 50% 48%,rgba(5,5,5,.15),rgba(5,5,5,.75) 100%)}
-.hv-grain{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;mix-blend-mode:screen;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feGaussianBlur stdDeviation='.45'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 -.15'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-.hv-d .m{position:absolute;font-family:var(--mono);font-size:calc(var(--fs)*.7);letter-spacing:.16em;color:rgba(235,235,235,.7);text-transform:uppercase;line-height:1.7;max-width:26ch}
-.hv-d .m.big{font-family:var(--display);font-weight:700;font-size:calc(var(--fs)*1.5);letter-spacing:.04em;color:#eee}
-.hv-d .tl{left:clamp(22px,3.4vw,56px);top:clamp(22px,3vw,44px)}
-.hv-d .tc{left:50%;top:clamp(22px,3vw,44px);transform:translateX(-50%);text-align:center}
-.hv-d .tr{right:clamp(22px,3.4vw,56px);top:clamp(22px,3vw,44px);text-align:right}
-.hv-d-row{position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(18px,2.4vw,40px)}
-.hv-d-line{display:flex;align-items:center;width:100%}
-.hv-d-line::before,.hv-d-line::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.5)}
-.hv-d-box{padding:clamp(6px,1.2vw,22px) clamp(28px,5vw,96px);border:1px solid rgba(255,255,255,.45);border-radius:clamp(22px,3vw,56px);background:rgba(8,8,8,.5);backdrop-filter:blur(3px)}
-.hv-d-box h1{margin:0;font-size:clamp(84px,19vw,420px);line-height:.9;font-weight:800;letter-spacing:-.055em;color:#ececec}
-.hv-d .cta{justify-content:center}
-.hv-d-bar{position:absolute;left:0;right:0;bottom:clamp(40px,6vw,86px);z-index:2;display:flex;justify-content:space-between;padding:clamp(10px,1.2vw,18px) clamp(26px,5vw,90px);border:1px solid rgba(255,255,255,.4);border-left:0;border-right:0;border-radius:999px;font-weight:700;font-size:calc(var(--fs)*1.5);letter-spacing:.06em;color:#e6e6e6}
-.hv-d .bl{left:clamp(22px,3.4vw,56px);bottom:clamp(14px,2vw,28px)}
-.hv-d .br{right:clamp(22px,3.4vw,56px);bottom:clamp(14px,2vw,28px);text-align:right}
-@media (max-width:860px){.hv-d{min-height:560px}.hv-d .m.tc,.hv-d .m.tr{display:none}.hv-d-bar{font-size:calc(var(--fs)*.95);padding-inline:18px}}
-</style>
-
+<meta name="twitter:image" content="https://azrasoftware.com/ui_frame.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AZRA","applicationCategory":"MultimediaApplication","operatingSystem":"Windows","description":"AZRA is a live SDF and polygon 3D modeling tool. Currently in closed beta.","url":"https://azrasoftware.com/","image":"https://azrasoftware.com/ui_frame.jpg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="stylesheet" href="site.css">
+<script src="site.config.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
 <canvas id="bgField" aria-hidden="true"></canvas>
 <div class="prog" id="prog" aria-hidden="true"></div>
 <div class="wrap">
   <header class="bar">
     <a class="brand" href="#top"><i></i>AZRA</a>
-    <nav><a href="#work">Work</a><a href="#ui">Interface</a><a href="#features">Coming</a><a href="#get">Download</a><a href="#join">Join</a><a href="https://discord.gg/rJ2FwJU65u">Discord</a></nav>
+    <nav><a href="#work">Work</a><a href="#ui">Interface</a><a href="#features">Coming</a><a href="#get">Download</a><a href="/docs/">Docs</a><a href="#join">Join</a><a href="https://discord.gg/rJ2FwJU65u" target="_blank" rel="noopener noreferrer">Discord</a></nav>
     <span class="sp"></span>
   </header>
 
   <main id="top" data-hero="d">
-    <div class="hv-switch" id="hvSwitch" role="tablist" aria-label="Hero proposals (mockup)">
-      <span class="hv-lab">HERO &middot; 3 PROPOSALS</span>
-      <button type="button" role="tab" data-h="cur" aria-selected="false">Current</button>
-      <button type="button" role="tab" data-h="a" aria-selected="false">A &middot; Living block</button>
-      <button type="button" role="tab" data-h="b" aria-selected="false">B &middot; Visible cuts</button>
-      <button type="button" role="tab" data-h="c" aria-selected="false">C &middot; One object</button>
-      <button type="button" role="tab" data-h="d" aria-selected="true">D &middot; Calm poster</button>
-    </div>
 
     <div class="hv-w" data-v="d"><section class="hv hv-d" aria-label="AZRA">
       <div class="hv-vslot" data-src="live_res.webm" data-id="dVid" data-loop="0"></div>
@@ -478,57 +48,16 @@ main[data-hero]:not([data-hero="cur"]) #mosaic{display:none}
       </div>
       <div class="hv-d-bar" aria-hidden="true"><span>LIVE</span><span>NO TOPOLOGY</span><span>ONE FILE</span></div>
       <span class="m bl">No topology to fix.</span>
-      <span class="m br">Launch 10 January</span>
+      <span class="m br">Launch 10 January 2027</span>
     </section></div>
 
-    <div class="hv-w" data-v="a" hidden><section class="hv hv-a" aria-label="AZRA: drag the resolution of a live SDF shape">
-      <div class="hv-vslot" data-src="live_res.webm" data-id="aVid" data-loop="0"></div>
-      <div class="hv-shade"></div>
-      <span class="hv-chip" style="right:clamp(22px,3vw,44px);top:clamp(18px,2.4vw,32px)">17 PRIMS &middot; 4 SUB-BODIES &middot; 0 BAKED</span>
-      <div class="hv-copy">
-        <span class="tag">AZRA &mdash; PHASE 01</span>
-        <h1>Live SDF modeling.</h1>
-        <p class="lede">Booleans that stay live. No topology to fix.</p>
-        <div class="cta"><a class="pill" href="#get">Try for free <span aria-hidden="true">&rarr;</span></a><a class="ghost" href="#work">See it work</a></div>
-      </div>
-      <div class="hv-ctl">
-        <div class="hv-read"><span>SDF &middot; LIVE RESOLUTION</span><b id="aRes">256</b><em>DRAG &mdash; NOTHING IS BAKED</em></div>
-        <input type="range" id="aRange" min="0" max="1000" value="0" aria-label="Field resolution, 256 to 1024">
-        <div class="hv-ticks" aria-hidden="true"><span>256</span><span>512</span><span>1024</span></div>
-      </div>
-    </section></div>
 
-    <div class="hv-w" data-v="b" hidden><section class="hv hv-b" id="bStage" aria-label="AZRA: move across the model from primitives to the textured render">
-      <div class="hv-vslot" data-src="orbit.webm" data-id="bBase" data-loop="1"></div>
-      <div class="hv-top"><div class="hv-vslot" data-src="orbit.webm" data-id="bClay" data-loop="1"></div><div class="hv-grid"></div></div>
-      <div class="hv-shade"></div>
-      <i class="hv-cut" aria-hidden="true"><b>&lsaquo;&rsaquo;</b></i>
-      <span class="hv-chip l">PRIMITIVES &middot; THE LIVE FIELD</span><span class="hv-chip r">TEXTURED &middot; PBR</span>
-      <div class="hv-copy">
-        <span class="tag">AZRA &mdash; PHASE 01</span>
-        <h1>Live SDF modeling.</h1>
-        <p class="lede">Booleans that stay live. No topology to fix.</p>
-        <div class="cta"><a class="pill" href="#get">Try for free <span aria-hidden="true">&rarr;</span></a><a class="ghost" href="#work">See it work</a></div>
-      </div>
-      <span class="hv-hint">MOVE ACROSS THE MODEL</span>
-    </section></div>
-
-    <div class="hv-w" data-v="c" hidden><section class="hv hv-c" aria-label="AZRA: one object, four rooms">
-      <div class="hv-cside">
-        <span class="tag">AZRA &mdash; PHASE 01</span>
-        <h1>Live SDF modeling.</h1>
-        <p class="lede">One object. Four rooms.</p>
-        <div class="cta"><a class="pill" href="#get">Try for free <span aria-hidden="true">&rarr;</span></a></div>
-        <div class="hv-tabs" id="cTabs" role="tablist" aria-label="Rooms"></div>
-      </div>
-      <div class="hv-cstage"><div class="hv-vslot" data-src="consume_bevel.webm" data-id="cVid" data-loop="1"></div><span class="hv-chip" id="cChip">POLY &middot; BEVEL</span><span class="hv-chip m" id="cMock" hidden>PLACEHOLDER CLIP</span></div>
-    </section></div>
 
     <div class="mosaic" id="mosaic">
-      <div class="p p-media"><div class="uiw"><div class="uin"><img class="uiimg" src="ui_frame.jpg" alt="" width="2000" height="1070"><div class="vp"><video id="hv" src="live_res.webm" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></div></div></div><span class="chip c-media">LIVE VIEWPORT</span></div>
+      <div class="p p-media"><div class="uiw"><div class="uin"><img class="uiimg" src="ui_frame.jpg" alt="The AZRA interface around the live viewport" width="2000" height="1070"><div class="vp"><video id="hv" src="live_res.webm" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></div></div></div><span class="chip c-media">LIVE VIEWPORT</span></div>
       <div class="p p-wide"><video src="orbit.webm" autoplay muted loop playsinline preload="metadata" aria-label="A textured mechanical part sculpted in AZRA"></video><span class="chip c-wide">TEXTURED &middot; PBR</span></div>
       <div class="p p-title"><video class="blur" src="live_res.webm" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><div class="hud" aria-hidden="true"><span class="h1">AZRA &mdash; PHASE 01</span><span class="h2">&copy;2026</span><span class="h3">LIVE FIELD &middot; V0.1</span></div><div class="in">
-        <h1>AZRA</h1>
+        <p class="h1x">AZRA</p>
         <p class="lede">Live SDF modeling.</p>
           <p class="sub2">Booleans that stay live. No topology to fix.</p>
         <div class="cta">
@@ -537,22 +66,22 @@ main[data-hero]:not([data-hero="cur"]) #mosaic{display:none}
         </div>
       </div></div>
       <div class="p p-prod"><div class="in">
-        <div class="ver">EARLY ACCESS &middot; V0.1</div>
+        <div class="ver">EARLY ACCESS &middot; V0.5 BETA</div>
         <div class="price">$69 <small>one-time</small></div>
-        <p>Lifetime updates. Limited places.</p>
+        <p>Updates during Early Access. Limited places.</p>
         <a class="more" href="#get">See plans <span aria-hidden="true">&rarr;</span></a>
       </div></div>
       <div class="pie" id="pie" aria-label="Try AZRA's selection pie menu">
-        <div class="pie-spokes" aria-hidden="true"><i style="--a:0deg"></i><i style="--a:45deg"></i><i style="--a:90deg"></i><i style="--a:135deg"></i><i style="--a:180deg"></i><i style="--a:225deg"></i><i style="--a:270deg"></i><i style="--a:315deg"></i></div>
+        <div class="pie-spokes" aria-hidden="true"><i class="is1"></i><i class="is2"></i><i class="is3"></i><i class="is4"></i><i class="is5"></i><i class="is6"></i><i class="is7"></i><i class="is8"></i></div>
         <div class="pie-sub" id="pieSub" role="menu"></div>
         <div class="pie-items" role="menu">
-          <button class="pie-item" data-k="1" style="--x:0px;--y:-112px;--d:0s" role="menuitem"><u></u><b>OBJECT</b><i>1</i></button>
-          <button class="pie-item" data-k="2" style="--x:-122px;--y:0px;--d:.03s" role="menuitem"><u></u><b>VERTEX</b><i>2</i></button>
-          <button class="pie-item" data-k="3" style="--x:0px;--y:112px;--d:.06s" role="menuitem"><u></u><b>EDGE</b><i>3</i></button>
-          <button class="pie-item" data-k="4" style="--x:122px;--y:0px;--d:.09s" role="menuitem"><u></u><b>FACE</b><i>4</i></button>
-          <span class="pie-tile" style="--x:-82px;--y:-80px" aria-hidden="true"><u></u></span>
-          <span class="pie-tile" style="--x:82px;--y:-80px" aria-hidden="true"><u></u></span>
-          <span class="pie-tile" style="--x:-82px;--y:80px" aria-hidden="true"><u></u></span>
+          <button class="is9 pie-item" data-k="1" role="menuitem"><u></u><b>OBJECT</b><i>1</i></button>
+          <button class="is10 pie-item" data-k="2" role="menuitem"><u></u><b>VERTEX</b><i>2</i></button>
+          <button class="is11 pie-item" data-k="3" role="menuitem"><u></u><b>EDGE</b><i>3</i></button>
+          <button class="is12 pie-item" data-k="4" role="menuitem"><u></u><b>FACE</b><i>4</i></button>
+          <span class="is13 pie-tile" aria-hidden="true"><u></u></span>
+          <span class="is14 pie-tile" aria-hidden="true"><u></u></span>
+          <span class="is15 pie-tile" aria-hidden="true"><u></u></span>
         </div>
         <i class="pie-dot" id="pieDot" aria-hidden="true"></i>
         <button class="pie-hub" id="pieHub" aria-expanded="false" aria-label="Open the selection pie menu"><span>POLY</span></button>
@@ -570,13 +99,13 @@ main[data-hero]:not([data-hero="cur"]) #mosaic{display:none}
       <p class="sub">Captured live in the viewport.</p>
       <div class="work-grid">
         <div class="mosaic wm" id="wmosaic">
-          <div class="p p-a"><video src="consume_bevel.webm" autoplay muted loop playsinline preload="auto" style="--ar:1280/800" aria-label="A bevel consumes the neighbouring geometry as it widens"></video><span class="chip">BEVEL &middot; CONSUMES GEOMETRY</span></div>
-          <div class="p p-b"><video src="intrude.webm" autoplay muted loop playsinline preload="metadata" style="--ar:1200/740" aria-label="Inset along an edge, then pull the region inward"></video><span class="chip">INSET + INTRUDE</span></div>
-          <div class="p p-c"><video id="cvid" src="live_res.webm" autoplay muted playsinline preload="auto" style="--ar:1280/786" aria-label="SDF resolution refining live from 256 to 1024"></video><div class="rd" aria-hidden="true"><span>17 PRIMS &middot; 4 SUB-BODIES</span><span>1 FILE &middot; 0 BAKED</span></div><span class="chip" id="cchip">SDF &middot; LIVE RESOLUTION 256 &rarr; 1024</span></div>
-          <div class="p p-d"><video src="chamfer.webm" autoplay muted loop playsinline preload="metadata" style="--ar:1200/740" aria-label="An SDF edge switches between a soft blend and a flat chamfer"></video><span class="chip">SDF &middot; BLEND / CHAMFER</span></div>
-          <div class="p p-e"><video src="orbit.webm" autoplay muted loop playsinline preload="metadata" style="--ar:1280/720" aria-label="A hard-surface part turning in the viewport"></video><span class="chip">SDF &middot; HARD-SURFACE PART</span></div>
-          <div class="p p-f"><video class="blur" src="detail.webm" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="hudl" aria-hidden="true" style="left:3%;top:34.6%">03 &mdash; TOOLS</span><div class="in"><span>Tools you</span><span>love.</span><span class="g">And more.</span></div></div>
-          <div class="p p-t"><video class="blur" src="bevel.webm" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="hudl" aria-hidden="true" style="left:79.5%;top:2.6%">02 &mdash; SHAPE</span><div class="in"><span>Cut.</span><span>Bevel.</span><span class="g">Mirror.</span></div></div>
+          <div class="p p-a"><video src="consume_bevel.webm" autoplay muted loop playsinline preload="auto" aria-label="A bevel consumes the neighbouring geometry as it widens" class="is16"></video><span class="chip">BEVEL &middot; CONSUMES GEOMETRY</span></div>
+          <div class="p p-b"><video src="intrude.webm" autoplay muted loop playsinline preload="metadata" aria-label="Inset along an edge, then pull the region inward" class="is17"></video><span class="chip">INSET + INTRUDE</span></div>
+          <div class="p p-c"><video id="cvid" src="live_res.webm" autoplay muted playsinline preload="auto" aria-label="SDF resolution refining live from 256 to 1024" class="is18"></video><div class="rd" aria-hidden="true"><span>17 PRIMS &middot; 4 SUB-BODIES</span><span>1 FILE &middot; 0 BAKED</span></div><span class="chip" id="cchip">SDF &middot; LIVE RESOLUTION 256 &rarr; 1024</span></div>
+          <div class="p p-d"><video src="chamfer.webm" autoplay muted loop playsinline preload="metadata" aria-label="An SDF edge switches between a soft blend and a flat chamfer" class="is17"></video><span class="chip">SDF &middot; BLEND / CHAMFER</span></div>
+          <div class="p p-e"><video src="orbit.webm" autoplay muted loop playsinline preload="metadata" aria-label="A hard-surface part turning in the viewport" class="is19"></video><span class="chip">SDF &middot; HARD-SURFACE PART</span></div>
+          <div class="p p-f"><video class="blur" src="detail.webm" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="is20 hudl" aria-hidden="true">03 &mdash; TOOLS</span><div class="in"><span>Tools you</span><span>love.</span><span class="g">And more.</span></div></div>
+          <div class="p p-t"><video class="blur" src="bevel.webm" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="is21 hudl" aria-hidden="true">02 &mdash; SHAPE</span><div class="in"><span>Cut.</span><span>Bevel.</span><span class="g">Mirror.</span></div></div>
           <svg class="seams" viewBox="0 0 1200 860" preserveAspectRatio="none" aria-hidden="true">
             <polyline points="700,0 700,160 630,430 277,430 300,400 270,360 190,360 150,320 0,320"/>
             <polyline points="277,430 240,480 200,560 0,560"/>
@@ -607,7 +136,7 @@ main[data-hero]:not([data-hero="cur"]) #mosaic{display:none}
     <section id="ui">
       <h2>A clean interface.</h2>
       <p class="sub">Docked panels, one tool at a time, everything where you expect it.</p>
-      <div class="uishot-w"><figure class="uishot"><img loading="lazy" src="ui_frame.jpg" alt="The AZRA interface: SDF shapes on the left, the viewport, the Outliner and Properties on the right, the Library at the bottom." width="2000" height="1070" loading="lazy"></figure></div>
+      <div class="uishot-w"><figure class="uishot"><img loading="lazy" src="ui_frame.jpg" alt="The AZRA interface: SDF shapes on the left, the viewport, the Outliner and Properties on the right, the Library at the bottom." width="2000" height="1070"></figure></div>
     </section>
 
     <section id="features">
@@ -627,37 +156,62 @@ main[data-hero]:not([data-hero="cur"]) #mosaic{display:none}
 
     <section id="get">
       <h2>Get AZRA</h2>
-      <p class="sub">Launch is planned for 10 January. Pick a plan now, change it later.</p>
+      <p class="sub">Version <span data-version>0.5 beta</span>. Launch is planned for 10 January 2027. Pick a plan now, change it later.</p>
       <div class="get">
         <div class="plan">
           <h3>Free</h3>
           <div class="price">$0 <small>non-commercial</small></div>
           <ul><li>Full SDF modeling tools</li><li>Export limited</li><li>Community support on Discord</li></ul>
-          <a class="pill" href="https://discord.gg/rJ2FwJU65u">Try for free <span aria-hidden="true">&rarr;</span></a>
+          <a class="pill" data-download href="https://discord.gg/rJ2FwJU65u" target="_blank" rel="noopener noreferrer">Join the Discord for the free beta key</a>
         </div>
         <div class="plan main">
           <h3>Early Access</h3>
           <div class="price">$69 <small>one-time</small></div>
-          <ul><li>Lifetime updates, forever</li><li>Full export for commercial work</li><li>Limited places, the price rises after</li></ul>
-          <a class="pill" href="https://discord.gg/rJ2FwJU65u">Embark on the journey <span aria-hidden="true">&rarr;</span></a>
+          <ul><li>Updates during Early Access</li><li>Full export for commercial work</li><li>Limited places, the price rises after</li></ul>
+          <a class="pill is-off" data-buy aria-disabled="true">Opening soon</a>
         </div>
       </div>
+      <p class="sub small"><a href="#requirements">System requirements</a> &middot; <a href="refunds.html">Refund policy</a> &middot; <a href="license.html">License</a></p>
+    </section>
+
+    <section id="compare">
+      <h2>Free vs Early Access</h2>
+      <p class="sub">What each plan includes today. Anything not settled yet says so.</p>
+      <div class="cmp-w">
+        <table class="cmp">
+          <caption class="sr">Comparison of the Free plan and the Early Access plan</caption>
+          <thead><tr><th scope="col">&nbsp;</th><th scope="col">Free</th><th scope="col">Early Access</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Price</th><td>$0</td><td>$69 one-time</td></tr>
+            <tr><th scope="row">Access</th><td>Free closed beta</td><td>Paid licence, opening soon</td></tr>
+            <tr><th scope="row">Use</th><td>Non-commercial</td><td>Commercial work</td></tr>
+            <tr><th scope="row">SDF modeling tools</th><td>Full</td><td>Full</td></tr>
+            <tr><th scope="row">Export</th><td>Limited</td><td>Full</td></tr>
+            <tr><th scope="row">Updates</th><td>Beta builds</td><td>Updates during Early Access</td></tr>
+            <tr><th scope="row">Support</th><td>Community on Discord</td><td>Details at launch</td></tr>
+            <tr><th scope="row">Exact limits of the Free plan</th><td>Details at launch</td><td>&mdash;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="requirements">
+      <h2>System requirements</h2>
+      <p class="sub">AZRA is a desktop application for Windows.</p>
+      <ul class="req">
+        <li><b>System</b><span>Windows 10 or Windows 11, 64-bit</span></li>
+        <li><b>Graphics</b><span>A GPU with Vulkan support and up-to-date drivers</span></li>
+        <li><b>NVIDIA DLSS</b><span>Optional, on supported NVIDIA RTX cards. Not required.</span></li>
+        <li><b>Other systems</b><span>macOS and Linux are not supported in this beta.</span></li>
+      </ul>
     </section>
     <section id="join">
       <div class="join">
         <div class="join-copy">
           <h2>Be first in.</h2>
-          <p>Early Access opens 10 January, with limited places. Join the Discord to be first in line.</p>
+          <p>Early Access opens 10 January 2027, with limited places. Join the Discord to be first in line.</p>
         </div>
-        <div class="join-form"><a class="pill" href="https://discord.gg/rJ2FwJU65u">Join the Discord <span aria-hidden="true">&rarr;</span></a><p class="join-note">Early Access invitations go out there first.</p></div>
-        <form class="join-form" id="joinForm" novalidate hidden>
-          <label class="sr" for="joinEmail">Email address</label>
-          <div class="join-row">
-            <input id="joinEmail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@studio.com" required>
-            <button class="pill" type="submit" id="joinBtn">Join the list <span aria-hidden="true">&rarr;</span></button>
-          </div>
-          <p class="join-note" id="joinNote" role="status" aria-live="polite">One email at launch. No spam, no sharing.</p>
-        </form>
+        <div class="join-form"><a class="pill" href="https://discord.gg/rJ2FwJU65u" target="_blank" rel="noopener noreferrer">Join the Discord <span aria-hidden="true">&rarr;</span></a><p class="join-note">Early Access invitations go out there first.</p></div>
       </div>
     </section>
   </main>
@@ -665,411 +219,16 @@ main[data-hero]:not([data-hero="cur"]) #mosaic{display:none}
   <footer>
     <span class="brand"><i></i>AZRA</span>
     <span class="sp"></span>
-    <a href="https://discord.gg/rJ2FwJU65u">Discord</a>
-    <a href="https://github.com/atatatata01/Azra3D">GitHub</a>
-    <a href="https://github.com/atatatata01/Azra3D/issues/new">Report a bug</a>
+    <a href="#requirements">System requirements</a>
+    <a href="terms.html">Terms</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="refunds.html">Refund</a>
+    <a href="license.html">License</a>
+    <a href="https://discord.gg/rJ2FwJU65u" target="_blank" rel="noopener noreferrer">Discord</a>
+    <a href="https://discord.gg/rJ2FwJU65u" target="_blank" rel="noopener noreferrer">Report a bug</a>
+    <span class="copy">&copy; 2026 AZRA</span>
   </footer>
-<script>
-(function(){
-  /* Hero proposals (mockup). Videos are created after the page scripts have run, so the page's own play/pause observer leaves them alone. */
-  var $=function(i){return document.getElementById(i)};
-  var main=document.getElementById('top'),sw=$('hvSwitch');if(!main||!sw)return;
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var wraps={},cur=null,mods={};
-  Array.prototype.forEach.call(document.querySelectorAll('.hv-w'),function(w){wraps[w.getAttribute('data-v')]=w});
-  function lazy(root){
-    Array.prototype.forEach.call(root.querySelectorAll('.hv-vslot'),function(s){
-      var v=document.createElement('video');v.className='hv-vid';v.id=s.getAttribute('data-id');
-      v.muted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');
-      if(s.getAttribute('data-loop')==='1')v.loop=true;
-      v.preload='auto';v.src=s.getAttribute('data-src');
-      s.parentNode.replaceChild(v,s);
-    });
-  }
-  function play(v){var p=v.play();if(p&&p.catch)p.catch(function(){})}
-  function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
 
-  /* A: the slider scrubs the clip in which the field refines from 256 to 1024. Idle = it demos itself. */
-  mods.a=(function(){
-    var r,out,v,dur=0,target=0,seeking=false,user=false,idle=0,t0=0,raf=0,on=false,wired=false;
-    function res(t){return Math.round(256*Math.pow(4,t)/16)*16}
-    function paint(t){r.value=Math.round(t*1000);r.style.setProperty('--v',(t*100).toFixed(1)+'%');out.textContent=res(t)}
-    function seek(){
-      if(!dur||seeking)return;
-      var want=clamp(target*dur,0,dur-.05);if(Math.abs(v.currentTime-want)<.02)return;
-      seeking=true;v.currentTime=want;
-    }
-    function meta(){
-      var d=v.duration;
-      if(isFinite(d)&&d>0){dur=d;seek();return}
-      var f=function(){v.removeEventListener('timeupdate',f);dur=isFinite(v.duration)?v.duration:0;v.currentTime=0;seek()};
-      v.addEventListener('timeupdate',f);v.currentTime=1e7;
-    }
-    function frame(now){
-      if(!on)return;raf=requestAnimationFrame(frame);
-      if(user&&now-idle>6000){user=false;t0=now-(Math.acos(1-2*target)/(Math.PI*2))*7000}
-      if(!user){target=(1-Math.cos(((now-t0)/7000)*Math.PI*2))/2;paint(target);seek()}
-    }
-    function wire(){
-      wired=true;r=$('aRange');out=$('aRes');v=$('aVid');
-      v.addEventListener('seeked',function(){seeking=false;seek()});
-      v.addEventListener('play',function(){v.pause()});
-      if(v.readyState>=1)meta();else v.addEventListener('loadedmetadata',meta);
-      r.addEventListener('input',function(){user=true;idle=performance.now();target=r.value/1000;paint(target);seek()});
-      paint(0);
-    }
-    return{
-      start:function(){if(!wired)wire();on=true;t0=performance.now();if(!reduce)raf=requestAnimationFrame(frame)},
-      stop:function(){on=false;cancelAnimationFrame(raf)}
-    };
-  })();
-
-  /* B: a vertical cut follows the cursor. Left = primitives look (same clip, grey + grid for now), right = textured render. */
-  mods.b=(function(){
-    var st,base,clay,x=.55,tx=.55,hover=false,raf=0,on=false,wired=false,n=0;
-    function move(e){var r=st.getBoundingClientRect();tx=clamp((e.clientX-r.left)/r.width,.04,.96);hover=true}
-    function frame(now){
-      if(!on)return;raf=requestAnimationFrame(frame);
-      if(!hover&&!reduce)tx=.5+.26*Math.sin(now/3200);
-      x+=(tx-x)*.14;st.style.setProperty('--x',(x*100).toFixed(2)+'%');
-      if(++n%20===0&&base.readyState>1&&clay.readyState>1&&Math.abs(clay.currentTime-base.currentTime)>.15)clay.currentTime=base.currentTime;
-    }
-    function wire(){
-      wired=true;st=$('bStage');base=$('bBase');clay=$('bClay');
-      st.addEventListener('pointermove',move);st.addEventListener('pointerdown',move);
-      st.addEventListener('pointerleave',function(){hover=false});
-    }
-    return{
-      start:function(){if(!wired)wire();on=true;play(base);play(clay);raf=requestAnimationFrame(frame)},
-      stop:function(){on=false;cancelAnimationFrame(raf);if(base){base.pause();clay.pause()}}
-    };
-  })();
-
-  /* C: four rooms, one object. Auto-advances; a click picks one. Paint and Play are coming, their clips are placeholders. */
-  mods.c=(function(){
-    var T=[
-      {n:'01',k:'MODEL',d:'Booleans and poly tools on one live body.',src:'consume_bevel.webm',chip:'POLY · BEVEL CONSUMES GEOMETRY',mock:false,soon:false},
-      {n:'02',k:'SCULPT',d:'Push the surface by hand, same body, same file.',src:'detail.webm',chip:'SDF · CLOSE-UP',mock:true,soon:false},
-      {n:'03',k:'PAINT',d:'Your own brushes, straight on the surface.',src:'orbit.webm',chip:'TEXTURED · PBR',mock:true,soon:true},
-      {n:'04',k:'PLAY',d:'Walk the scene you just built.',src:'orbit.webm',chip:'HARD-SURFACE PART',mock:true,soon:true}
-    ],idx=0,t0=0,raf=0,on=false,wired=false,v,chip,mock,tabs=[];
-    function set(i,now){
-      idx=i;t0=now||performance.now();
-      v.src=T[i].src;play(v);chip.textContent=T[i].chip;mock.hidden=!T[i].mock;
-      tabs.forEach(function(t,j){t.setAttribute('aria-selected',j===i?'true':'false');t.style.setProperty('--pg',0)});
-    }
-    function frame(now){
-      if(!on)return;raf=requestAnimationFrame(frame);
-      var p=clamp((now-t0)/6500,0,1);tabs[idx].style.setProperty('--pg',p.toFixed(3));
-      if(p>=1)set((idx+1)%T.length,now);
-    }
-    function wire(){
-      wired=true;v=$('cVid');chip=$('cChip');mock=$('cMock');var box=$('cTabs');
-      T.forEach(function(d,i){
-        var b=document.createElement('button');b.type='button';b.className='hv-tab';b.setAttribute('role','tab');
-        b.innerHTML='<i>'+d.n+'</i><b>'+d.k+'</b><em>'+(d.soon?'COMING':'')+'</em><span>'+d.d+'</span>';
-        b.addEventListener('click',function(){set(i)});box.appendChild(b);tabs.push(b);
-      });
-      set(0);
-    }
-    return{
-      start:function(){if(!wired)wire();on=true;t0=performance.now();play(v);if(!reduce)raf=requestAnimationFrame(frame)},
-      stop:function(){on=false;cancelAnimationFrame(raf);if(v)v.pause()}
-    };
-  })();
-
-  /* D: one still frame of the refined shape, no motion. */
-  mods.d=(function(){
-    var v,wired=false;
-    function still(){var d=v.duration;if(isFinite(d)&&d>0){v.currentTime=Math.max(0,d-.15);return}var f=function(){v.removeEventListener('timeupdate',f);v.currentTime=Math.max(0,v.duration-.15)};v.addEventListener('timeupdate',f);v.currentTime=1e7}
-    return{
-      start:function(){if(!wired){wired=true;v=$('dVid');v.addEventListener('play',function(){v.pause()});if(v.readyState>=1)still();else v.addEventListener('loadedmetadata',still)}},
-      stop:function(){}
-    };
-  })();
-
-  function show(h){
-    if(h===cur)return;
-    if(cur&&mods[cur])mods[cur].stop();
-    cur=h;main.setAttribute('data-hero',h);
-    Object.keys(wraps).forEach(function(k){wraps[k].hidden=(k!==h)});
-    Array.prototype.forEach.call(sw.querySelectorAll('button'),function(b){b.setAttribute('aria-selected',b.getAttribute('data-h')===h?'true':'false')});
-    if(wraps[h])lazy(wraps[h]);
-    if(mods[h])mods[h].start();
-    window.dispatchEvent(new Event('resize'));
-  }
-  sw.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button[data-h]');if(b)show(b.getAttribute('data-h'))});
-  setTimeout(function(){show('d')},0);
-})();
-</script>
 </div>
-
-<script>
-(function(){
-  /* Size each asymmetric row so the big clip and the stacked pair end on the same line, using each video's real aspect ratio. */
-  var rows=document.querySelectorAll('.row-asym');
-  function ar(fig){var p=fig.querySelector('video').style.getPropertyValue('--ar').split('/');return parseFloat(p[0])/parseFloat(p[1])}
-  function fitRow(row){
-    var flip=row.classList.contains('flip');
-    row.style.gridTemplateColumns='';
-    if(getComputedStyle(row).gridTemplateColumns.trim().split(/\s+/).length<2)return;
-    var big=row.querySelector('[data-big]'),smalls=row.querySelectorAll('.col .shot');
-    var g=parseFloat(getComputedStyle(row).columnGap)||16,W=row.clientWidth-g,aB=ar(big),R=W/3.58;
-    function set(r){row.style.gridTemplateColumns=flip?(r+'px '+(W-r)+'px'):((W-r)+'px '+r+'px')}
-    for(var i=0;i<3;i++){
-      set(R);
-      var S=0,C=0;smalls.forEach(function(f){S+=1/ar(f);C+=f.querySelector('figcaption').offsetHeight+3});
-      C+=g*(smalls.length-1);
-      var cB=big.querySelector('figcaption').offsetHeight+3;
-      R=(W/aB+cB-C)/(S+1/aB);
-    }
-    var a=(W-R).toFixed(2),b=R.toFixed(2);
-    row.style.gridTemplateColumns=flip?('minmax(0,'+b+'fr) minmax(0,'+a+'fr)'):('minmax(0,'+a+'fr) minmax(0,'+b+'fr)');
-  }
-  function fit(){rows.forEach(fitRow)}
-  fit();
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
-  if('ResizeObserver' in window){rows.forEach(function(row){var lw=0;new ResizeObserver(function(){var w=row.clientWidth;if(w!==lw){lw=w;fitRow(row)}}).observe(row)})}
-  else window.addEventListener('resize',fit);
-  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var vids=document.querySelectorAll('video');
-  if(reduce){vids.forEach(function(v){v.removeAttribute('autoplay');v.pause()});return}
-  var hv=document.getElementById('hv'),hero=document.querySelector('.p-media');
-  var ticking=false;
-  window.addEventListener('scroll',function(){
-    if(ticking)return;ticking=true;
-    requestAnimationFrame(function(){
-      var r=hero.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/Math.max(1,r.height)));
-      hv.style.transform='scale('+(1.04+p*0.08)+') translateY('+(p*28)+'px)';ticking=false;
-    });
-  },{passive:true});
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()})},{threshold:.05});
-    vids.forEach(function(v){io.observe(v)});
-  }
-})();
-
-(function(){
-  /* Each panel's outline is a rounded polygon in its sheet (W x H units), scaled to the real size: [x,y,cornerRadius]. */
-  function build(pts,w,h,W,H){
-    /* 1. scale to px, 2. inset every edge by half the gap (the gap shows the page background), 3. sheet corners stay rounded, seam corners get a bevel. */
-    var G=6,P=pts.map(function(q){return {x:q[0]*w/W,y:q[1]*h/H,r:q[2],corner:q[2]>=28}}),n=P.length,area=0,i;
-    for(i=0;i<n;i++){var a=P[i],b=P[(i+1)%n];area+=a.x*b.y-b.x*a.y}
-    var sgn=area>0?1:-1,Q=[];
-    /* inward normal for orientation sgn: (-dy,dx)*sgn */
-    function off(a,b){var dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;return {x:a.x+(-dy)*sgn*G,y:a.y+dx*sgn*G,dx:dx,dy:dy}}
-    for(i=0;i<n;i++){
-      var pv=P[(i+n-1)%n],c=P[i],nx=P[(i+1)%n],L1=off(pv,c),L2=off(c,nx),den=L1.dx*L2.dy-L1.dy*L2.dx,pt;
-      if(Math.abs(den)<1e-4){pt={x:c.x+(-L2.dy)*sgn*G,y:c.y+L2.dx*sgn*G}}
-      else{var t=((L2.x-L1.x)*L2.dy-(L2.y-L1.y)*L2.dx)/den;pt={x:L1.x+L1.dx*t,y:L1.y+L1.dy*t};var m=Math.hypot(pt.x-c.x,pt.y-c.y);if(m>G*4){var k=G*4/m;pt={x:c.x+(pt.x-c.x)*k,y:c.y+(pt.y-c.y)*k}}}
-      Q.push({x:pt.x,y:pt.y,r:c.r,corner:c.corner});
-    }
-    function toward(a,b,t){var dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1;t=Math.min(t,l/2);return {x:a.x+dx/l*t,y:a.y+dy/l*t}}
-    var d='';
-    for(i=0;i<n;i++){
-      var c=Q[i],pr=Q[(i+n-1)%n],nx=Q[(i+1)%n];
-      if(c.r>0){
-        var cut=c.corner?c.r:c.r*.8,a1=toward(c,pr,cut),b1=toward(c,nx,cut);
-        d+=(d?'L':'M')+a1.x.toFixed(1)+' '+a1.y.toFixed(1)+(c.corner?'Q'+c.x.toFixed(1)+' '+c.y.toFixed(1)+' ':'L')+b1.x.toFixed(1)+' '+b1.y.toFixed(1);
-      }else d+=(d?'L':'M')+c.x.toFixed(1)+' '+c.y.toFixed(1);
-    }
-    return 'path("'+d+'Z")';
-  }
-  function init(id,W,H,S){
-    var m=document.getElementById(id);if(!m)return;
-    function apply(){
-      var on=window.innerWidth>980,w=m.clientWidth,h=m.clientHeight;
-      Object.keys(S).forEach(function(k){
-        var el=m.querySelector('.p-'+k);if(!el)return;
-        el.style.borderRadius=on?'0':'';
-        el.style.clipPath=on?build(S[k],w,h,W,H):'';
-      });
-    }
-    apply();
-    if('ResizeObserver' in window)new ResizeObserver(apply).observe(m);
-    window.addEventListener('resize',apply);
-    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(apply);
-  }
-  init('mosaic',1200,700,{
-    title:[[0,0,30],[500,0,22],[500,255,22],[415,350,22],[0,350,22]],
-    media:[[500,0,22],[1200,0,30],[1200,460,22],[870,460,22],[800,415,22],[520,415,22],[415,350,22],[500,255,22]],
-    wide:[[0,350,22],[415,350,22],[520,415,22],[800,415,22],[870,460,22],[800,700,22],[0,700,30]],
-    prod:[[870,460,22],[1200,460,22],[1200,700,30],[800,700,22]]
-  });
-  init('wmosaic',1200,940,{
-    a:[[0,0,30],[700,0,22],[700,160,22],[630,430,22],[277,430,14],[300,400,10],[270,360,10],[190,360,10],[150,320,14],[0,320,22]],
-    b:[[700,0,22],[985,0,22],[925,300,22],[860,300,22],[800,250,22],[676.7,250,22],[700,160,22]],
-    t:[[985,0,22],[1200,0,30],[1200,300,22],[925,300,22]],
-    e:[[676.7,250,22],[800,250,22],[860,300,22],[1200,300,22],[1200,500,22],[900,500,22],[840,430,22],[630,430,22]],
-    f:[[0,320,22],[150,320,12],[190,360,10],[270,360,10],[300,400,12],[240,480,10],[200,560,10],[0,560,22]],
-    c:[[0,560,22],[200,560,10],[240,480,10],[277,430,14],[630,430,22],[840,430,22],[900,500,22],[860,860,16],[780,940,28],[480,940,28],[400,860,16],[0,860,30]],
-    d:[[900,500,22],[1200,500,22],[1200,860,30],[860,860,22]]
-  });
-})();
-(function(){
-  /* Scroll effects. Everything is added by script so the page is fully visible without it. */
-  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var $=function(q,c){return Array.prototype.slice.call((c||document).querySelectorAll(q))};
-  /* 1. Panels assemble: each of the four panels slides in from its own side, staggered. Hero on load, work sheet on scroll. */
-  var dirs={title:['-34px','0px'],media:['34px','0px'],wide:['0px','34px'],prod:['30px','30px'],a:['-34px','0px'],b:['34px','0px'],c:['0px','34px'],d:['30px','30px']};
-  $('.mosaic').forEach(function(m,mi){
-    var ps=$('.p',m);
-    if(mi===0)ps.forEach(function(p,i){
-      var k=(p.className.match(/p-(\w+)/)||[])[1],d=dirs[k]||['0px','24px'];
-      p.classList.add('rv');p.style.setProperty('--tx',d[0]);p.style.setProperty('--ty',d[1]);p.style.setProperty('--d',(i*.09).toFixed(2)+'s');
-    });
-    function go(){ps.forEach(function(p,i){setTimeout(function(){p.classList.add('in');},i*90)})}
-    if(mi===0){setTimeout(go,80)}
-    else if('IntersectionObserver' in window){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){go();o.disconnect()}},{threshold:.12});o.observe(m)}
-    else go();
-  });
-  /* 2. Headings, sub-lines and cards rise in. */
-  /* Headings and cards stay visible: only the hero panels animate in. */
-  /* Fail open: when the whole page is already in view (tall viewport, full-page capture, print), show everything at once, no transition. */
-  function revealNow(){$('.rv').forEach(function(e){e.classList.add('now','in')})}
-  function whole(){return innerHeight>=document.documentElement.scrollHeight-60}
-  window.addEventListener('beforeprint',revealNow);
-  window.addEventListener('resize',function(){if(whole())revealNow()});
-  setTimeout(function(){if(whole())revealNow()},400);
-  /* 3. Progress hairline, video drift, active nav link. */
-  var prog=document.getElementById('prog'),vids=$('.wm .p video, .p-wide video'),tick=false;
-  function upd(){
-    tick=false;
-    var h=document.documentElement.scrollHeight-innerHeight;
-    if(prog)prog.style.setProperty('--p',h>0?Math.min(1,scrollY/h).toFixed(4):0);
-    vids.forEach(function(v){
-      var r=v.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;
-      var q=(r.top+r.height/2-innerHeight/2)/innerHeight;
-      v.style.transform='translateY('+(q*-14).toFixed(1)+'px) scale(1.05)';
-    });
-  }
-  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
-  upd();
-  var links=$('.bar nav a[href^="#"]'),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
-  if('IntersectionObserver' in window){
-    var so=new IntersectionObserver(function(es){es.forEach(function(e){
-      var i=secs.indexOf(e.target);if(i<0)return;if(e.isIntersecting)links.forEach(function(a,j){a.classList.toggle('on',j===i)})
-    })},{rootMargin:'-45% 0px -50% 0px'});
-    secs.forEach(function(x){if(x)so.observe(x)});
-  }
-})();
-(function(){
-  /* The large panel plays a short playlist instead of one clip. */
-  var v=document.getElementById('cvid'),chip=document.getElementById('cchip');if(!v)return;
-  var L=[['live_res.webm','SDF · LIVE RESOLUTION 256 → 1024'],['detail.webm','SDF · CLOSE-UP'],['unbevel.webm','POLY · UNBEVEL'],['bevel.webm','POLY · BEVEL']],i=0;
-  v.addEventListener('ended',function(){
-    i=(i+1)%L.length;v.src=L[i][0];if(chip)chip.textContent=L[i][1];
-    var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
-  });
-})();
-(function(){
-  /* Join the list: one document per signed-in person in the shared db ("signups/<user id>"), so repeats overwrite instead of duplicating. Only editors and the owner can read it. */
-  var f=document.getElementById('joinForm');if(!f)return;
-  var inp=document.getElementById('joinEmail'),btn=document.getElementById('joinBtn'),note=document.getElementById('joinNote');
-  var RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  function say(t,c){note.textContent=t;note.className='join-note'+(c?' '+c:'')}
-  try{if(localStorage.getItem('azra-joined')){say("You're already on the list.",'ok')}}catch(e){}
-  f.addEventListener('submit',async function(ev){
-    ev.preventDefault();
-    var email=inp.value.trim().toLowerCase();
-    if(!RE.test(email)||email.length>120){say('Please enter a valid email address.','err');inp.focus();return}
-    btn.disabled=true;say('Saving…');
-    try{
-      location.href='https://discord.gg/rJ2FwJU65u';
-      say('Your mail app should open. Send the message to join the list.','ok');inp.value='';
-    }catch(e){say('Could not save that. Try again in a moment.','err')}
-    btn.disabled=false;
-  });
-})();
-(function(){
-  /* Playable selection pie (the app's four modes: Object 1, Vertex 2, Edge 3, Face 4). Click the hub; move toward a mode (the yellow dot follows) and click or press 1-4; its options fan out. */
-  var pie=document.getElementById('pie'),hub=document.getElementById('pieHub'),sub=document.getElementById('pieSub'),dot=document.getElementById('pieDot');if(!pie)return;
-  var items=Array.prototype.slice.call(pie.querySelectorAll('.pie-item'));
-  var DATA={
-    1:{name:'Object',dir:[0,-1],opts:['Move','Rotate','Scale','Mirror']},
-    2:{name:'Vertex',dir:[-1,0],opts:['Merge','Connect','Slide','Bevel']},
-    3:{name:'Edge',dir:[0,1],opts:['Loop cut','Bevel','Bridge','Dissolve']},
-    4:{name:'Face',dir:[1,0],opts:['Extrude','Inset','Delete','Poly build']}
-  };
-  var note=document.createElement('div');note.className='pie-note';pie.appendChild(note);
-  function setOpen(o){pie.setAttribute('data-open',o?'true':'false');hub.setAttribute('aria-expanded',o?'true':'false');if(o)dot.style.opacity=1;if(!o){dot.style.opacity='';sub.classList.remove('show');items.forEach(function(i){i.classList.remove('on')});note.classList.remove('show')}}
-  function choose(k){
-    var d=DATA[k],it=items.filter(function(i){return i.getAttribute('data-k')==k})[0];
-    items.forEach(function(i){i.classList.toggle('on',i===it)});
-    sub.innerHTML='';
-    var base=Math.atan2(d.dir[1],d.dir[0]),R=d.dir[1]?210:240,spread=[-.55,-.18,.18,.55];
-    d.opts.forEach(function(name,idx){
-      var a=base+spread[idx]*(d.dir[1]?1:1.15),b=document.createElement('button');
-      b.className='pie-chip';b.type='button';b.setAttribute('role','menuitem');b.innerHTML='<u></u>'+name;
-      b.style.setProperty('--x',(Math.cos(a)*R).toFixed(0)+'px');b.style.setProperty('--y',(Math.sin(a)*R).toFixed(0)+'px');b.style.setProperty('--d',(idx*.04)+'s');
-      b.addEventListener('click',function(e){e.stopPropagation();sub.querySelectorAll('.pie-chip').forEach(function(x){x.classList.remove('picked')});b.classList.add('picked');note.textContent=d.name.toUpperCase()+' \u2192 '+name.toUpperCase();note.classList.add('show')});
-      sub.appendChild(b);
-    });
-    requestAnimationFrame(function(){requestAnimationFrame(function(){sub.classList.add('show')})});
-    note.textContent=d.name.toUpperCase()+' MODE';note.classList.add('show');
-  }
-  /* the yellow pointer dot follows the mouse direction, clamped to the ring of items */
-  document.addEventListener('pointermove',function(e){
-    if(pie.getAttribute('data-open')!=='true')return;
-    var r=hub.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,l=Math.hypot(dx,dy);
-    /* the dot only shows the direction: it rides a small ring just outside the hub, never over the labels, and hides when the pointer is far away or on the hub */
-    var near=l>34&&l<260;dot.style.opacity=near?1:0;
-    if(near){dot.style.setProperty('--dx',(dx/l*54).toFixed(1)+'px');dot.style.setProperty('--dy',(dy/l*54).toFixed(1)+'px')}
-  },{passive:true});
-  hub.addEventListener('click',function(e){e.stopPropagation();setOpen(pie.getAttribute('data-open')!=='true')});
-  items.forEach(function(i){i.addEventListener('click',function(e){e.stopPropagation();choose(i.getAttribute('data-k'))})});
-  document.addEventListener('click',function(e){if(!pie.contains(e.target))setOpen(false)});
-  document.addEventListener('keydown',function(e){
-    if(e.key==='Escape'){setOpen(false);return}
-    if(pie.getAttribute('data-open')==='true'&&DATA[e.key]){e.preventDefault();choose(e.key)}
-  });
-})();
-(function(){
-  /* On big monitors the pie scales with the hero so it keeps its proportions. */
-  var m=document.getElementById('mosaic'),p=document.getElementById('pie');if(!m||!p)return;
-  function f(){p.style.setProperty('--ps',Math.max(.85,m.clientWidth/1526).toFixed(3))}
-  f();if('ResizeObserver' in window)new ResizeObserver(f).observe(m);window.addEventListener('resize',f);
-})();
-(function(){
-  /* Page background: iso-contour lines of a smooth signed distance field (a few big shapes, partly off-screen), like the rings around a shape in the SDF viewport. Drawn once, drifts slightly with the scroll. */
-  var cv=document.getElementById('bgField');if(!cv)return;
-  var ctx=cv.getContext('2d'),timer=0,last=-1;
-  function smin(a,b,k){var h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25}
-  function draw(){
-    var vw=innerWidth,vh=innerHeight*1.2,sc=.5,W=Math.max(200,Math.min(1100,Math.round(vw*sc))),H=Math.round(W*vh/vw);
-    cv.width=W;cv.height=H;var img=ctx.createImageData(W,H),o=img.data,u=Math.max(W,H);
-    /* shapes in canvas units (fractions of width) */
-    var S=[{t:'box',x:.20,y:.30,hw:.16,hh:.06,rd:.02},{t:'circle',x:.80,y:.52,r:.12},{t:'cap',x:.42,y:.80,hl:.12,r:.045},{t:'box',x:.92,y:.10,hw:.05,hh:.14,rd:.03}];
-    var sp=.045,fade=.9;
-    for(var y=0;y<H;y++){
-      for(var x=0;x<W;x++){
-        var px=x/W,py=y/W,d=1e9;
-        for(var i=0;i<S.length;i++){
-          var s=S[i],dx=px-s.x,dy=py-s.y,di;
-          if(s.t==='circle')di=Math.hypot(dx,dy)-s.r;
-          else if(s.t==='cap'){var cx=Math.max(-s.hl,Math.min(s.hl,dx));di=Math.hypot(dx-cx,dy)-s.r}
-          else{var qx=Math.abs(dx)-s.hw+s.rd,qy=Math.abs(dy)-s.hh+s.rd;di=Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0)-s.rd}
-          d=i?smin(d,di,.12):di;
-        }
-        var k=(i=(y*W+x)*4);
-        if(d<=0){o[k+3]=0;continue}
-        var t=d/sp,f=Math.abs(t-Math.round(t)),line=Math.max(0,1-f*W*sp*1.2/ (W*sp*.0+1)*1);
-        /* thin line: distance to nearest ring in px */
-        var px2=f*sp*W; /* ring distance in canvas px */
-        var a=px2<1.1?(1.1-px2)/1.1:0;
-        var env=Math.exp(-d*3.2*fade);
-        var glow=Math.exp(-d*20);
-        o[k]=190+glow*30;o[k+1]=200;o[k+2]=235+glow*20;
-        o[k+3]=Math.round(255*(a*.075*env+glow*.045));
-      }
-    }
-    ctx.putImageData(img,0,0);
-  }
-  function sched(){clearTimeout(timer);timer=setTimeout(draw,150)}
-  draw();window.addEventListener('resize',sched);
-  var tk=false;
-  window.addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;cv.style.transform='translateY('+(-scrollY*.18).toFixed(1)+'px)'})},{passive:true});
-})();
-</script>
-
-</body></html>
+</body>
+</html>
