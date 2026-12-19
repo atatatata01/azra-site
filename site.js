@@ -189,7 +189,7 @@
 (function(){
   /* The large panel plays a short playlist instead of one clip. */
   var v=document.getElementById('cvid'),chip=document.getElementById('cchip');if(!v)return;
-  var L=[['live_res.webm','SDF · LIVE RESOLUTION 256 → 1024'],['detail.webm','SDF · CLOSE-UP'],['unbevel.webm','POLY · UNBEVEL'],['bevel.webm','POLY · BEVEL']],i=0;
+  var L=[['live_res.webm','SDF · LIVE RESOLUTION 256 → 1024'],['bevel.webm','POLY · BEVEL']],i=0;
   v.addEventListener('ended',function(){
     i=(i+1)%L.length;v.src=L[i][0];if(chip)chip.textContent=L[i][1];
     var pr=v.play();if(pr&&pr.catch)pr.catch(function(){});
