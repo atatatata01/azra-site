@@ -11,7 +11,7 @@
     else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.classList.add('is-off');a.textContent=T('Opening soon','Bient\u00f4t disponible')}
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-download]'),function(a){
-    if(ok(C.DOWNLOAD_URL)){ext(a,C.DOWNLOAD_URL);a.textContent=T('Download free (no key needed)','T\u00e9l\u00e9charger gratuitement (aucune cl\u00e9)')}
+    if(ok(C.DOWNLOAD_URL)){ext(a,C.DOWNLOAD_URL);a.textContent=T('Download free','T\u00e9l\u00e9charger gratuitement')}
     else if(ok(C.DISCORD_URL)){ext(a,C.DISCORD_URL);a.textContent=T('Free download: available in a few minutes \u00b7 Join the Discord','T\u00e9l\u00e9chargement gratuit : disponible dans quelques minutes \u00b7 Rejoindre le Discord')}
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-discord]'),function(a){if(ok(C.DISCORD_URL))ext(a,C.DISCORD_URL)});
