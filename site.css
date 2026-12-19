@@ -472,3 +472,7 @@ footer{flex-wrap:wrap;row-gap:8px}
 footer .copy{color:var(--muted)}
 
 @media (max-width:600px){.cmp{font-size:13px}.cmp th,.cmp td{padding:10px 8px}}
+/* Mobile: panel phrases wrap as whole words ("Tools you love. And more."), never split inside a span */
+@media (max-width:980px){.wm .p-f .in,.wm .p-t .in{flex-wrap:wrap;column-gap:.3em;row-gap:0}.wm .p-f .in span,.wm .p-t .in span{white-space:nowrap}}
+/* Mobile: cut-corner cards drawn without clip-path + moving reveal (dark smudges over the text on Android) */
+@media (max-width:860px){.feat,.feat:nth-child(even){clip-path:none;border-radius:14px}.feat.rv{transform:none}}
