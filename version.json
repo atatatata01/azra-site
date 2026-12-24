@@ -1,1 +1,1 @@
-{"latest":"0.5.1","build":"92185c1","date":"2026-12-21","url":"https://azrasoftware.com/#download","notes":"Interface text cleanup and minor fixes.","min_supported":"0.5.0"}
+{"latest":"0.5.2","build":"e604c98","date":"2026-12-23","url":"https://azrasoftware.com/#download","notes":"Adds the missing MCP connector (azra-mcp.exe).","min_supported":"0.5.0"}
